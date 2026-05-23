@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中華人民共和國代表團 — 聯合國特別大會立場備忘錄暨草案建議</title>
+<style>
+:root{
+  --primary:#1e3a8a;
+  --primary-light:#3b5bb8;
+  --primary-dark:#142a63;
+  --accent:#dc2626;
+  --gold:#d4a017;
+  --bg:#f5f6fa;
+  --card:#ffffff;
+  --text:#1a1a2e;
+  --text-soft:#4a4a5e;
+  --border:#dbe1ea;
+  --highlight:#fff8e1;
+  --danger-bg:#fef2f2;
+  --success-bg:#ecfdf5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15.5px;
+}
+header.top{
+  background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 50%,var(--primary-light) 100%);
+  color:#fff;
+  padding:48px 24px 56px;
+  text-align:center;
+  border-bottom:6px solid var(--gold);
+  position:relative;
+}
+header.top::before{
+  content:"★";
+  position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  font-size:32px;color:var(--gold);opacity:.85;
+}
+header.top h1{
+  font-size:30px;font-weight:900;letter-spacing:2px;margin-top:18px;
+}
+header.top .sub{
+  font-size:16px;opacity:.92;margin-top:10px;letter-spacing:1px;
+}
+header.top .meta{
+  margin-top:18px;font-size:13.5px;opacity:.8;
+}
+.container{
+  max-width:1100px;margin:0 auto;padding:36px 22px 80px;
+}
+nav.toc{
+  background:var(--card);
+  border-left:5px solid var(--primary);
+  padding:22px 26px;
+  border-radius:6px;
+  box-shadow:0 2px 12px rgba(30,58,138,.08);
+  margin-bottom:36px;
+}
+nav.toc h2{
+  font-size:18px;color:var(--primary);margin-bottom:14px;letter-spacing:1px;
+}
+nav.toc ol{margin-left:22px}
+nav.toc ol li{margin:6px 0;font-size:14.5px}
+nav.toc ol li ol{margin-top:4px;margin-bottom:6px}
+nav.toc a{color:var(--primary);text-decoration:none}
+nav.toc a:hover{text-decoration:underline;color:var(--accent)}
+
+section.part{
+  background:var(--card);
+  border-radius:8px;
+  padding:32px 30px;
+  margin-bottom:34px;
+  box-shadow:0 2px 14px rgba(0,0,0,.05);
+  border-top:4px solid var(--primary);
+}
+section.part > h2{
+  color:var(--primary);
+  font-size:22px;
+  border-bottom:2px solid var(--border);
+  padding-bottom:12px;
+  margin-bottom:22px;
+  letter-spacing:1px;
+}
+section.part > h2 .num{
+  display:inline-block;background:var(--primary);color:#fff;
+  padding:4px 12px;border-radius:4px;font-size:14px;margin-right:10px;
+  vertical-align:middle;font-weight:700;
+}
+h3.committee{
+  color:var(--primary-dark);
+  font-size:18px;
+  margin:24px 0 14px;
+  padding:10px 16px;
+  background:linear-gradient(90deg,#eef2fb 0%,#fff 100%);
+  border-left:5px solid var(--primary);
+  border-radius:4px;
+}
+h4{
+  color:var(--primary);
+  font-size:15.5px;
+  margin:18px 0 8px;
+  font-weight:700;
+}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:5px 0}
+
+table{
+  width:100%;border-collapse:collapse;margin:14px 0 18px;
+  font-size:14px;background:#fff;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px 12px;text-align:left;vertical-align:top;
+}
+th{
+  background:var(--primary);color:#fff;font-weight:700;font-size:14px;
+}
+tr:nth-child(even) td{background:#fafbfd}
+
+.memo-block{
+  background:#fafbfd;
+  border:1px solid var(--border);
+  border-left:5px solid var(--primary);
+  padding:18px 22px;
+  margin:14px 0;
+  border-radius:4px;
+}
+.memo-block .label{
+  font-weight:700;color:var(--primary);
+  display:inline-block;min-width:130px;
+}
+
+.draft{
+  background:#fff;
+  border:2px solid var(--primary);
+  border-radius:6px;
+  padding:22px 24px;
+  margin:18px 0 24px;
+  position:relative;
+  font-family:"Noto Sans TC",serif;
+}
+.draft.compromise{border-color:var(--gold);background:#fffdf6}
+.draft .tag{
+  position:absolute;top:-12px;left:18px;
+  background:var(--primary);color:#fff;
+  padding:3px 12px;border-radius:3px;font-size:12px;font-weight:700;
+  letter-spacing:1px;
+}
+.draft.compromise .tag{background:var(--gold);color:#3a2a00}
+.draft .header-meta{
+  font-size:13.5px;color:var(--text-soft);
+  border-bottom:1px dashed var(--border);
+  padding-bottom:10px;margin-bottom:12px;
+}
+.draft .header-meta strong{color:var(--primary-dark)}
+.draft .preamble{
+  margin:14px 0;font-style:italic;color:#222;
+}
+.draft .preamble p{margin:6px 0;text-indent:1em}
+.draft ol.operative{
+  margin:14px 0 6px 28px;
+  counter-reset:item;
+}
+.draft ol.operative > li{
+  margin:8px 0;padding-left:6px;
+}
+.draft ol.operative > li::marker{
+  font-weight:700;color:var(--primary);
+}
+
+.tag-pill{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:700;
+  margin-right:6px;
+}
+.pill-cn{background:#fee;color:#a30000}
+.pill-ally{background:#e0f2fe;color:#075985}
+.pill-rival{background:#f3f4f6;color:#374151}
+
+.callout{
+  background:var(--highlight);
+  border-left:5px solid var(--gold);
+  padding:14px 18px;
+  margin:14px 0;
+  border-radius:4px;
+}
+.callout.danger{
+  background:var(--danger-bg);border-left-color:var(--accent);
+}
+.callout.success{
+  background:var(--success-bg);border-left-color:#10b981;
+}
+.callout strong{color:var(--primary-dark)}
+
+.principle{
+  text-align:center;
+  font-size:18px;
+  font-weight:700;
+  color:var(--primary-dark);
+  background:linear-gradient(90deg,#fff,#f0f4ff,#fff);
+  padding:18px;
+  margin:18px 0;
+  border-top:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+  letter-spacing:2px;
+}
+
+.theory{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;margin:14px 0;
+}
+.theory-card{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-top:3px solid var(--primary);
+  padding:14px 16px;border-radius:4px;
+}
+.theory-card h5{color:var(--primary);font-size:14px;margin-bottom:6px}
+.theory-card p{font-size:13.5px;color:var(--text-soft);margin:0}
+
+footer{
+  text-align:center;padding:30px 20px;
+  color:#fff;background:var(--primary-dark);
+  font-size:13px;letter-spacing:1px;
+  border-top:5px solid var(--gold);
+}
+footer .quote{font-style:italic;margin-top:8px;opacity:.85}
+
+.back-top{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--primary);color:#fff;
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  transition:transform .2s;
+}
+.back-top:hover{transform:translateY(-3px);background:var(--accent)}
+
+@media (max-width:680px){
+  body{font-size:14.5px}
+  header.top h1{font-size:22px}
+  section.part{padding:22px 18px}
+  th,td{padding:8px 6px;font-size:12.5px}
+  .container{padding:22px 12px 60px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div style="font-size:14px;letter-spacing:4px;opacity:.85">PEOPLE'S REPUBLIC OF CHINA · DELEGATION</div>
+  <h1>中華人民共和國代表團<br>立場備忘錄暨草案建議</h1>
+  <div class="sub">聯合國特別大會模擬 · 第七回合斡旋階段</div>
+  <div class="meta">National Yang Ming Chiao Tung University · 國際關係課程 · 2026 春季<br>會期：May 25 – June 1, 2026</div>
+</header>
+
+<div class="container">
+
+<!-- ==================== TOC ==================== -->
+<nav class="toc">
+  <h2>📑 目錄 Table of Contents</h2>
+  <ol>
+    <li><a href="#part1">第一部分：國家立場備忘錄（Country Position & Policy Memo）</a></li>
+    <li><a href="#part2">第二部分：個人議題分析備忘錄（Individual Issue Memos）</a>
+      <ol>
+        <li><a href="#memo1">第一委員會 — 安全與裁軍</a></li>
+        <li><a href="#memo2">第二委員會 — 經濟與金融</a></li>
+        <li><a href="#memo3">第三委員會 — 科技與發展</a></li>
+        <li><a href="#memo4">第四委員會 — 特別政治與去殖民化</a></li>
+      </ol>
+    </li>
+    <li><a href="#part3">第三部分：草案建議（Draft Resolutions × 8）</a>
+      <ol>
+        <li><a href="#draft1">第一委員會草案（強硬版／妥協版）</a></li>
+        <li><a href="#draft2">第二委員會草案（強硬版／妥協版）</a></li>
+        <li><a href="#draft3">第三委員會草案（強硬版／妥協版）</a></li>
+        <li><a href="#draft4">第四委員會草案（強硬版／妥協版）</a></li>
+      </ol>
+    </li>
+    <li><a href="#part4">第四部分：走廊外交策略與跨議題交換矩陣</a></li>
+    <li><a href="#part5">第五部分：遵約╱毀約情境分析</a></li>
+  </ol>
+</nav>
+
+<div class="principle">「生存優先 · 外交護國 · 以弱勝強」</div>
+
+<div class="callout danger">
+  <strong>第七回合關鍵地圖現實：</strong>本回合存在<strong>五大真空地帶</strong>——東協、歐洲西部、中亞、中東能源走廊，以及<strong>中華人民共和國東北部</strong>。中國不僅是軍力最弱的國家，更是<strong>領土實質被侵蝕的現任受害當事方</strong>。本備忘錄所有論述均以此地圖事實為前提：中國在議題一、四為直接利害關係人，與俄羅斯（俄東）、歐盟（歐西）併列三大受害方，具有最強道德正當性。
+</div>
+
+<!-- ==================== PART 1 ==================== -->
+<section class="part" id="part1">
+  <h2><span class="num">壹</span>國家立場備忘錄（Country Position & Policy Memo）</h2>
+
+  <h4>【基本資料】</h4>
+  <div class="memo-block">
+    <p><span class="label">代表國家：</span>中華人民共和國（People's Republic of China）</p>
+    <p><span class="label">組別：</span>第 ___ 組　　會期：第七回合斡旋階段</p>
+    <p><span class="label">團隊成員：</span></p>
+    <table style="margin-top:8px">
+      <thead>
+        <tr><th style="width:8%">#</th><th style="width:20%">姓名</th><th style="width:18%">學號</th><th>負責委員會 / 議題</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>__________</td><td>__________</td><td>第一委員會 — 安全與裁軍（領土劃界、流亡政府）</td></tr>
+        <tr><td>2</td><td>__________</td><td>__________</td><td>第二委員會 — 經濟與金融（海峽通行、制裁限制）</td></tr>
+        <tr><td>3</td><td>__________</td><td>__________</td><td>第三委員會 — 科技與發展（晶片斷鏈、技術安全公約）</td></tr>
+        <tr><td>4</td><td>__________</td><td>__________</td><td>第四委員會 — 特別政治與去殖民化（東協真空、中東共管）</td></tr>
+        <tr><td>5</td><td>__________</td><td>__________</td><td>首席代表 / 走廊外交協調</td></tr>
+        <tr><td>6</td><td>__________</td><td>__________</td><td>程序動議 / 表決規劃</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>A. 總體國家目標（Overall National Goals）</h4>
+  <div class="memo-block">
+    <p>中華人民共和國於第七回合開局，軍力為全場最低（陸軍 1、海軍 0，總計 1 單位），本土沿海完全暴露；<strong>且中國東北部現為無主真空地帶</strong>，國家領土完整已遭實質侵蝕。基於此一極端不利的物質基礎，本代表團之總體目標如下：</p>
+    <ol>
+      <li><strong>收復東北失土：</strong>中國東北部目前處於無主真空狀態，是本回合中國<strong>最緊迫的領土危機</strong>。必須透過議題一（領土完整原則）與議題四（非區域強權不得填補真空）雙軌並進，確保東北不被美、俄、日任一強權單邊填補，並為和平回歸保留法理基礎。</li>
+      <li><strong>確保國家生存：</strong>透過國際條約捆綁強國，以多邊規範取代軍事嚇阻，建立「國際法防禦屏障」，防止中國本土沿海與東北遭受美日海軍突襲或單邊占領。</li>
+      <li><strong>解除戰略絞索:</strong>推動麻六甲海峽、荷姆茲海峽永久中立化，保障 80% 以上能源進口生命線;同時推動「禁止單邊經濟制裁」公約,阻止美方對中啟動類印度模式之禁運。</li>
+      <li><strong>重建技術自主:</strong>以「技術不武器化」為框架推動《全球技術安全共享與不擴散條約》,扭轉半導體斷鏈劣勢,與印度等受害國形成道德正當性聯盟。</li>
+      <li><strong>地緣縱深建構:</strong>包裝為「亞太區域多邊共管」原則,阻止美日澳台單邊填補東協真空;此原則同時保護中國東北真空免於外國介入,具雙重防禦功能。</li>
+      <li><strong>結構性話語權:</strong>建構中國作為「全球南方代言人」、「制裁╱斷鏈受害者」與「領土被侵蝕之受害國」的三重國際身分,爭取中小國同情票,反轉美西方主導的國際敘事。</li>
+    </ol>
+  </div>
+
+  <h4>B. 談判底線與結盟策略（Negotiation Bottom Line & Alliance Strategy）</h4>
+  <div class="memo-block">
+    <p><strong>B.1 談判底線（絕對無法退讓的核心利益）</strong></p>
+    <ol>
+      <li><strong>絕不接受任何外國勢力單邊填補中國東北真空。</strong>中國東北為主權固有領土，目前雖處無主狀態，但必須由中國保留唯一合法回歸權利；任何決議文若承認他國對中國東北之介入合法性，等同國土被條約瓜分，視同戰爭行為。</li>
+      <li><strong>絕不接受任何「占領軍合法化」條文。</strong>若美軍在俄東之占領被條約化，下一步將輪到美軍以「合法駐軍」名義進入中國東北或周邊，威脅生存。</li>
+      <li><strong>絕不接受麻六甲╱荷姆茲海峽之單邊封鎖權。</strong>此為中國能源生命線，任何使「特定海軍強國」獲得封鎖授權之條文，視為直接對華動武之預備。</li>
+      <li><strong>絕不接受對中國設置「技術出口例外條款」。</strong>若任何技術公約允許美日台對中國單邊禁運保留權利，等同確認永久科技殖民地位。</li>
+      <li><strong>絕不接受「非區域強權主導東協共管」之條文。</strong>美國於中國家門口設據點，等同冷戰時期柏林模式，戰略上不可接受；此原則同時延伸保護中國東北不被外國填補。</li>
+    </ol>
+
+    <p style="margin-top:14px"><strong>B.2 結盟與應對策略</strong></p>
+    <table>
+      <thead><tr><th>對象</th><th>定位</th><th>策略</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag-pill pill-ally">核心盟友</span>印度</td><td>科技斷鏈受害者、制裁受害者</td><td>於議題二、三共同擔任<strong>起草國</strong>，組成「受害者陣營」道德核心</td></tr>
+        <tr><td><span class="tag-pill pill-ally">核心盟友</span>俄羅斯</td><td>俄東被占、制裁長期目標</td><td>於議題一共同擔任起草國，互換議題四（中亞）支持</td></tr>
+        <tr><td><span class="tag-pill pill-ally">關鍵擺盪</span>歐盟</td><td>準流亡、歐西真空當事方</td><td><strong>第一優先外交目標</strong>：以流亡政府保障+反制裁立場吸納至受害者陣營</td></tr>
+        <tr><td><span class="tag-pill pill-ally">關鍵擺盪</span>烏克蘭</td><td>陸權強國、反俄擴張</td><td>於議題二、四議題交換：支持烏歐西復國 ↔ 換取議題四不阻撓中國</td></tr>
+        <tr><td><span class="tag-pill pill-ally">利益重疊</span>澳洲</td><td>海運依賴、資源出口國</td><td>在海峽自由通行上拉攏，分化陣營 A</td></tr>
+        <tr><td><span class="tag-pill pill-rival">主要對手</span>美國</td><td>結構性對立、海權主導</td><td>於議題一、三、四正面對抗；議題二尋求海峽通行有限合作</td></tr>
+        <tr><td><span class="tag-pill pill-rival">主要對手</span>日本</td><td>科技強國、海軍第二</td><td>在科技議題上以「全球供應鏈穩定」說服日本，避免完全敵對</td></tr>
+        <tr><td><span class="tag-pill pill-rival">高敏感對手</span>台灣</td><td>晶片核心、地緣對立</td><td>採「程序性禮貌+實質對抗」，以議題四席次試探換取技術議題鬆綁（高風險）</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px"><strong>結盟目標：</strong>中 + 印 + 俄（3票）+ 歐盟（4票）+ 烏克蘭 OR 澳洲（5票）= <strong>過半門檻 5/9</strong></p>
+  </div>
+
+  <h4>C. 四大議題的總體立場（Overall Position on the Four Major Issues）</h4>
+  <div class="memo-block">
+    <p><strong>議題一　安全與裁軍（領土劃界、流亡政府）</strong></p>
+    <p>中國以「現任受害當事方」身分（東北無主），主張「所有外國占領軍應於協議期限內撤離本國領土」之通用原則，承認歐盟、俄東等流亡政府的主權地位與復國權利，禁止以武力永久控制他國領土；並要求建立「無主真空地帶之原主權國優先回歸權」原則，明確保障中國對東北、俄羅斯對俄東之合法主權延續。退守底線為「凍結現狀、不再擴大占領」。理論支撐：守勢現實主義（保障生存所需縱深）、自由制度主義（建構撤軍時程談判機制）。</p>
+
+    <p style="margin-top:10px"><strong>議題二　經濟與金融（海峽通行、制裁限制）</strong></p>
+    <p>中國主張麻六甲、荷姆茲海峽為「永久性國際公共航道」，任何情況不得單邊封鎖；同時禁止聯合國成員未經安理會或大會授權之單邊經濟制裁與貿易禁運。已造成人道危機之制裁國應提供賠償機制。理論支撐：複雜相互依賴（斷鏈傷害全球）、規範推動（海峽中立化）。</p>
+
+    <p style="margin-top:10px"><strong>議題三　科技與發展（晶片斷鏈、技術安全公約）</strong></p>
+    <p>中國於此議題具有最強道德正當性，主張任何締約國不得將關鍵高科技作為單邊外交脅迫武器；建立「全球關鍵技術安全評估委員會」，所有科技出口管制須經多邊機制審議；已施行斷鏈者應提供補償。本委員會為中國爭取<strong>起草國（20分）</strong>之主戰場。理論支撐：建構主義規範推動（「技術不武器化」新規範）、絕對利得論。</p>
+
+    <p style="margin-top:10px"><strong>議題四　特別政治與去殖民化（東協、中東、東北亞共管）</strong></p>
+    <p>中國主張<strong>所有真空地帶（東協、歐西、中東、中國東北、中亞）</strong>應由區域內鄰近國家依比例共管，非區域強權不得單邊介入；中東能源設施應置於聯合國多邊監督下。所有大國不得藉填補真空擴張軍事影響力。<strong>中國東北作為現存真空之一，依「原主權國優先」與「區域內國家共管」雙重原則，回歸中華人民共和國主權範圍。</strong>包裝原則：「去殖民化新規範」而非「中國填補」，以降低美日澳台敵意。理論支撐：建構主義（去殖民化規範延伸）、權力平衡（防止單一強權過度擴張）。</p>
+  </div>
+
+  <h4>D. 國際關係理論支撐</h4>
+  <div class="theory">
+    <div class="theory-card">
+      <h5>守勢現實主義 Defensive Realism</h5>
+      <p>中國軍力僅 1 單位，必須以自助策略維持現狀。所有立場均以「不擴張、僅求生存」為框架，符合 Waltz、Walt 之防禦性建構，使中國立場具備理論一致性。</p>
+    </div>
+    <div class="theory-card">
+      <h5>安全困境 Security Dilemma</h5>
+      <p>美日台的技術封鎖與海軍優勢使中國的防衛性反應不可避免；透過《技術不擴散條約》與《海峽公約》降低螺旋升級，符合 Jervis 緩和困境之政策建議。</p>
+    </div>
+    <div class="theory-card">
+      <h5>權力平衡 Balance of Power</h5>
+      <p>中俄印受害者聯盟是對抗美日台海權陣營的結構性制衡，符合國際體系自然修正機制；中國推動此一平衡是對體系穩定的貢獻，而非破壞。</p>
+    </div>
+    <div class="theory-card">
+      <h5>自由制度主義 Liberal Institutionalism</h5>
+      <p>《全球技術安全共享公約》《海峽自由通行公約》皆為建立有拘束力之國際建制，符合 Keohane 之合作理論——降低交易成本、提供資訊透明、創造絕對利得。</p>
+    </div>
+    <div class="theory-card">
+      <h5>複雜相互依賴 Complex Interdependence</h5>
+      <p>全球供應鏈深度互依，技術斷鏈傷害的不僅是中國，而是全體；中國援引 Nye 之相互依賴論，重構議題為「全球公益」而非「中美零和」。</p>
+    </div>
+    <div class="theory-card">
+      <h5>建構主義 Constructivism</h5>
+      <p>援引 Wendt「無秩序是國家造成的」，主張現行秩序為美西方刻意建構；中國作為規範企業家（norm entrepreneur），推動「技術不武器化」、「海峽中立化」之新國際規範，建構「全球南方代言人」身分。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PART 2 ==================== -->
+<section class="part" id="part2">
+  <h2><span class="num">貳</span>個人議題分析備忘錄（Individual Issue Memos）</h2>
+
+  <!-- MEMO 1 -->
+  <h3 class="committee" id="memo1">📋 第一委員會 — 安全與裁軍：戰後領土劃界與流亡政府保障</h3>
+  <div class="memo-block">
+    <h4>1. 議題對中國之重要性</h4>
+    <p>本議題表面為「俄東 / 歐西」之領土爭議，實質為<strong>「占領軍國際合法性原則」與「無主真空回歸原則」</strong>之雙重確立戰役。<strong>中國東北部目前處於無主真空狀態，中國本回合即為直接受害當事國，與俄羅斯（俄東被占）、歐盟（歐西真空）併列三大受害方。</strong>若本回合未能確立「原主權國優先回歸」與「禁止外國填補主權國真空」之原則，美、俄、日任一強權皆可能援引「無主之地」法理單邊填補中國東北，後果不堪設想。<strong>此議題不僅決定中國未來十年的法理生存空間，更直接關乎當前領土完整。</strong></p>
+
+    <h4>2. 具體談判訴求（建議寫入決議文之條文方向）</h4>
+    <ol>
+      <li>建立<strong>「占領軍撤離時程協商機制」</strong>：所有非本國領土上之外國駐軍，應於本決議通過後 12 個月內啟動撤離談判，並向大會提交時程報告。</li>
+      <li>確認<strong>「流亡政府主權延續原則」</strong>：當合法政府因外國軍事行動失去本土控制時，其國際主權地位、條約權利、聯合國席次與資產所有權不受影響，並保障其和平回歸之權利。</li>
+      <li>確立<strong>「原主權國優先回歸原則」（核心新訴求）</strong>：對於因戰役而暫時失去有效控制之領土（含中國東北、俄東、歐西等真空地帶），原主權國享有不可剝奪之優先回歸權；任何第三國不得藉「無主之地」法理單邊填補，違者視同侵略。</li>
+      <li>禁止<strong>「武力永久控制他國領土」</strong>：違反此原則者，大會有權通過 2/3 多數議決，授權集體協調行動（含但不限於外交譴責、經濟措施、撤離仲裁）。</li>
+      <li>退守條款：若上述均未通過，至少推動<strong>「凍結現狀條款」</strong>——任何國家不得擴大其於他國領土之軍事存在範圍，亦不得單邊進入任何現存真空地帶。</li>
+    </ol>
+
+    <h4>3. 妥協與交換籌碼</h4>
+    <ul>
+      <li><strong>願意讓步：</strong>可接受撤軍時程「分階段、有條件」（如以當地安全狀況為前提），不堅持立即無條件撤離，以爭取歐盟與烏克蘭支持。</li>
+      <li><strong>用於交換：</strong>支持<strong>烏克蘭主導之「歐西復國」</strong>條文，換取烏克蘭在議題四不阻撓中國的東協區域共管主張。</li>
+      <li><strong>對俄協調：</strong>俄羅斯極可能希望條文僅針對俄東；中國須說服俄方接受「通用原則」表述（否則僅針對美國的條文必遭美國盟友否決），以普世性換取通過率。</li>
+    </ul>
+
+    <h4>4. 預計起草╱連署</h4>
+    <p><strong>中國 + 俄羅斯 + 歐盟共同起草</strong>——三方皆為直接受害當事方（中國東北、俄東、歐西），具最強道德正當性。印度連署，再拉烏克蘭可達 5 票過半。三受害方共同起草是本議題最具戰略意義之配置，可徹底翻轉美方「中國非當事方」之程序性質疑。</p>
+  </div>
+
+  <!-- MEMO 2 -->
+  <h3 class="committee" id="memo2">📋 第二委員會 — 經濟與金融：戰略海峽自由通行與單邊制裁規範</h3>
+  <div class="memo-block">
+    <h4>1. 議題對中國之重要性</h4>
+    <p>本議題為中國<strong>最直接的「生死攸關」議題</strong>：</p>
+    <ul>
+      <li><strong>能源命脈：</strong>中國 80% 以上原油進口必經麻六甲海峽，60% 以上中東原油必經荷姆茲。美國海軍 5 單位+日本海軍 3 單位若有「合法封鎖權」，中國經濟可於 30 天內癱瘓。</li>
+      <li><strong>制裁威脅：</strong>印度本回合遭禁運打擊已示警，美國對華制裁劇本已備；若未先建立「反單邊制裁」國際規範，中國將孤立面對全球最強經濟工具。</li>
+    </ul>
+    <p>因此本委員會須<strong>「兩條腿走路」</strong>：海峽自由通行（防軍事封鎖）+ 反單邊制裁（防經濟絞殺）。</p>
+
+    <h4>2. 具體談判訴求</h4>
+    <ol>
+      <li>所有簽署國承認麻六甲海峽、荷姆茲海峽為<strong>永久性國際公共航道</strong>，任何情況（含戰時）不得對商業船運實施單邊封鎖或檢查；建立「國際海峽通行監督機構」由聯合國授權執行。</li>
+      <li>禁止聯合國成員對他國採取<strong>未經安理會或大會 2/3 授權的單邊經濟制裁、貿易禁運或金融凍結</strong>。</li>
+      <li>已採取單邊制裁並造成<strong>人道危機</strong>之國家，應向受損方提供賠償機制，並由聯合國設立「制裁人道影響評估委員會」每季審查。</li>
+      <li>退守條款：若反制裁條文遭否決，至少建立<strong>「制裁透明度與通報義務」</strong>——任何單邊制裁須於 30 日內向大會通報法律依據與人道影響評估。</li>
+    </ol>
+
+    <h4>3. 妥協與交換籌碼</h4>
+    <ul>
+      <li><strong>讓步空間：</strong>可接受「安理會 P5 一致同意之制裁仍屬合法」（因中國本身為 P5 之一，享有否決權保護），以此換取美方在通用條文上的部分妥協。</li>
+      <li><strong>對日交換：</strong>日本 100% 依賴海峽生命線，中國可在「海峽自由通行」議題上與日本綁定，換取日本在議題三不設置「中國技術例外條款」。</li>
+      <li><strong>對澳交換：</strong>澳洲海運依賴度高，且資源出口需穩定貿易環境，可拉攏澳洲共同連署反制裁條文。</li>
+      <li><strong>對烏交換：</strong>烏克蘭依賴黑海航運，可援引「海峽通行普世原則」拉攏其支持。</li>
+    </ul>
+
+    <h4>4. 預計起草╱連署</h4>
+    <p><strong>中國起草，印度 + 俄羅斯連署。</strong>若能拉攏歐盟、澳洲、烏克蘭中任二國，即可達 5 票過半。此為中國第二優先<strong>起草國</strong>機會。</p>
+  </div>
+
+  <!-- MEMO 3 -->
+  <h3 class="committee" id="memo3">📋 第三委員會 — 科技與發展：《全球技術安全共享與不擴散條約》</h3>
+  <div class="memo-block">
+    <h4>1. 議題對中國之重要性</h4>
+    <p>此議題為中國<strong>最有道德正當性的主戰場</strong>，亦為爭取<strong>起草國 20 分</strong>之首選戰場：</p>
+    <ul>
+      <li>中國作為全球最大半導體禁令受害者，具有「制裁敘事」之絕對發言權。</li>
+      <li>印度本回合直接遭科技斷鏈打擊，是中國天然盟友，可共同擔任起草國。</li>
+      <li>俄羅斯技術相對落後，是反封鎖條約之天然支持者。</li>
+      <li>策略核心：以<strong>「禁止技術武器化」</strong>為框架（不主張「強制技術共享」），降低日本、台灣阻力——這不是要求他們交出技術，而是承諾不被脅迫使用技術。</li>
+    </ul>
+
+    <h4>2. 具體談判訴求</h4>
+    <ol>
+      <li>任何締約國不得將關鍵高科技（半導體、晶片製程設備、稀土加工技術、AI 模型權重等）<strong>作為單邊外交脅迫武器</strong>或實施全面性出口管制。</li>
+      <li>建立<strong>「全球關鍵技術安全評估委員會」</strong>（GCTSAC），任何超出個案性、針對特定國家之科技出口管制，須經此委員會多邊審議；單邊管制無國際法效力。</li>
+      <li>已對他國施行<strong>系統性科技斷鏈並造成生產能力癱瘓</strong>之國家，應提供技術援助、人才培訓或財政補償。</li>
+      <li>建立<strong>「技術受害國申訴機制」</strong>，受害國可向大會提交申訴，要求啟動調查與補償程序。</li>
+      <li>退守條款：若上述均遭否決，至少推動<strong>「技術出口管制透明度公約」</strong>——所有國家須公開其出口管制清單與適用標準。</li>
+    </ol>
+
+    <h4>3. 妥協與交換籌碼</h4>
+    <ul>
+      <li><strong>讓步空間：</strong>可明確排除「軍事用途技術」（如武器級晶片）於公約之外，使日台不必擔心軍事敏感技術外流。</li>
+      <li><strong>對日交換：</strong>以議題二麻六甲自由通行支持換取日本不在本議題反對中國的核心條文。</li>
+      <li><strong>對台高風險試探：</strong>提議於議題四東協共管中保留台灣的觀察員席次，換取台灣在本議題不主導「中國技術例外條款」。</li>
+      <li><strong>對澳：</strong>承諾於資源農產出口設立「中國市場保障」機制，換取澳洲連署。</li>
+      <li><strong>對歐：</strong>強調歐洲企業（如 ASML）亦受美國長臂管轄之苦，技術主權公約符合歐盟戰略自主利益。</li>
+    </ul>
+
+    <h4>4. 預計起草╱連署</h4>
+    <p><strong>中國 + 印度共同起草，俄羅斯連署。</strong>目標再拉攏歐盟與澳洲，達成 5 票過半。此為本代表團<strong>首要起草國目標</strong>。</p>
+  </div>
+
+  <!-- MEMO 4 -->
+  <h3 class="committee" id="memo4">📋 第四委員會 — 特別政治與去殖民化：高紅利真空地帶國際共管</h3>
+  <div class="memo-block">
+    <h4>1. 議題對中國之重要性</h4>
+    <p>第七回合存在<strong>五大真空地帶</strong>（東協、歐西、中東能源、中亞、<strong>中國東北</strong>），是中國地緣戰略<strong>同時面對的最大危機與最大機會</strong>：</p>
+    <ul>
+      <li><strong>自衛剛需（首要）：</strong>中國東北現為無主真空，必須透過本議題確立「非區域強權不得填補真空」原則，將美、日、歐排除於東北之外；同時透過「原主權國優先回歸」確保中國對東北之法理主權延續。</li>
+      <li><strong>地緣縱深機會：</strong>東協與中國陸海相連，是地緣縱深的天然延伸；若能納入「亞太區域共管」框架，等同為未來和平擴展保留法理基礎。</li>
+      <li><strong>戰略絞索風險：</strong>若美國主導東協共管，將在中國家門口設立 7 國美方據點，並可能進一步北上參與東北填補，形成南北雙絞索。</li>
+      <li><strong>包裝原則：</strong>切不可主張「中國填補東協」，而應建構<strong>「去殖民化新規範：真空地帶不得由非區域強權單邊控制；原主權國對其領土享有優先回歸權」</strong>之普世規範。此規範同時適用於東協（無原主權國，區域共管）與中國東北（有原主權國，回歸中國）兩種情境。</li>
+    </ul>
+
+    <h4>2. 具體談判訴求</h4>
+    <ol>
+      <li>確立<strong>「真空地帶分類處理原則」</strong>：（a）<strong>有原主權國之真空地帶</strong>（中國東北、俄東、歐西），由原主權國優先回歸，第三國不得單邊填補；（b）<strong>無原主權國之真空地帶</strong>（東協、中東能源走廊），由區域內鄰近國家依比例共管。</li>
+      <li>東協地區真空地帶應由<strong>亞太區域內鄰近國家</strong>（中、日、澳、印、東協原成員代表）依「地理鄰近性、歷史聯繫、人口比例」共同託管，美歐等非區域強權不得單邊介入。</li>
+      <li>中東能源設施應置於<strong>聯合國多邊監督機構</strong>下管理，任何國家不得以武力控制能源基礎設施；中東託管須包含主要石油消費國代表（中、日、印、歐等）。</li>
+      <li>所有大國不得藉由<strong>填補真空地帶</strong>擴張本國軍事影響力（駐軍、基地、軍事顧問）；違者大會有權以 2/3 多數要求撤離。此條款明確涵蓋中國東北：任何外國軍事力量進入中國東北，均構成違反。</li>
+      <li>真空地帶之經濟紅利（資源、貿易、基礎設施投資）應依共管比例分配，避免單一強權壟斷。</li>
+      <li>退守條款：若上述均失敗，至少推動<strong>「真空地帶非軍事化原則」</strong>——禁止任何外國於真空地帶建立永久軍事基地。</li>
+    </ol>
+
+    <h4>3. 妥協與交換籌碼</h4>
+    <ul>
+      <li><strong>讓步空間：</strong>可接受日本、澳洲共享亞太共管席次（避免被指控「中國獨吞」），並接受聯合國秘書處派駐觀察員。</li>
+      <li><strong>對俄：</strong>支持俄羅斯主張「中亞回歸俄勢力圈」之地理鄰近性原則（與中國東協主張邏輯一致），換取俄方在東協議題上不杯葛。</li>
+      <li><strong>對印：</strong>給予印度在東協、印度洋區域之共管席次，以強化「亞太區域內」陣營。</li>
+      <li><strong>對歐：</strong>歐盟極在意「無主領土聯合國託管」原則以保護歐西利益；中國可全力支持歐西多邊託管原則，換取歐盟支持東協同類框架（邏輯對稱）。</li>
+      <li><strong>對台高風險試探：</strong>以共管中之「觀察員席次」交換技術議題鬆綁（若失敗則放棄）。</li>
+    </ul>
+
+    <h4>4. 預計起草╱連署</h4>
+    <p><strong>中國 + 俄羅斯起草，印度連署。</strong>關鍵在於拉攏歐盟（基於對稱原則）與烏克蘭（基於議題一對價），達成 5 票過半。本議題為中國<strong>長期戰略最重要</strong>之委員會。</p>
+  </div>
+</section>
+
+<!-- ==================== PART 3: DRAFTS ==================== -->
+<section class="part" id="part3">
+  <h2><span class="num">參</span>草案建議（Draft Resolutions）</h2>
+  <p class="callout"><strong>說明：</strong>本部分為每個委員會提供兩份草案——<strong>強硬版（A 版）</strong>反映中國理想立場與最大訴求；<strong>妥協版（B 版）</strong>為談判失利後可接受之底線版本。實際表決時依走廊外交結果擇一推進，或結合提交修正案。</p>
+
+  <!-- ============ DRAFT 1 ============ -->
+  <h3 class="committee" id="draft1">⚔️ 第一委員會草案 — 安全與裁軍</h3>
+
+  <div class="draft">
+    <span class="tag">A 版 · 強硬版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第一委員會（安全與裁軍）</p>
+      <p><strong>議題：</strong>戰後領土重新劃界方案；流亡政府之國際承認與復國權利保障</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、俄羅斯聯邦、歐盟</p>
+      <p><strong>連署國（Signatories）：</strong>印度共和國</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>深切關注</em> 第六回合戰役結束後，國際間出現多起一國以軍事手段長期佔領他國領土，並有多處原主權國領土（包括中華人民共和國東北部、俄羅斯聯邦東部、歐洲西部）因戰役結果而暫時失去有效管轄，形成領土真空之嚴重情勢，</p>
+      <p><em>重申</em> 《聯合國憲章》第二條第四項所揭「禁止使用武力或威脅使用武力侵害任何國家領土完整或政治獨立」之根本原則，</p>
+      <p><em>憶及</em> 第 1514 號決議（1960）所確立之「不得以任何形式干涉他國內政」之去殖民化原則，</p>
+      <p><em>憂慮</em> 若占領軍之存在獲得國際默許或合法化，或無主真空地帶遭第三國援引「無主之地」法理單邊填補，將鼓勵未來更多以強凌弱之軍事行動，動搖戰後國際秩序根基，</p>
+      <p><em>確信</em> 唯有透過明確之撤軍原則、流亡政府主權保障機制與原主權國優先回歸權之確立，方能維護主權平等之國際法基石，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>要求</strong>所有在他國領土上駐紮之外國軍隊，應於本決議通過後 12 個月內，啟動正式之撤軍時程協商，並向聯合國秘書處提交雙方同意之撤離計畫；</li>
+      <li><strong>確認</strong>因外國軍事行動而被迫遷離本土之合法政府，其主權地位、條約權利、聯合國席次、海外資產所有權及外交承認均不受影響，並享有和平回歸本土之不可剝奪權利；</li>
+      <li><strong>確立「原主權國優先回歸原則」</strong>：對於因戰役而暫時失去有效控制之領土，原主權國享有不可剝奪之優先回歸權；任何第三國不得藉「無主之地」法理單邊填補上述真空地帶，違者視同對原主權國之侵略行為；</li>
+      <li><strong>嚴正聲明</strong>任何國家不得以武力永久控制他國領土；違反此原則者，本大會有權以三分之二多數通過授權集體外交與經濟協調行動；</li>
+      <li><strong>呼籲</strong>所有會員國不得承認任何因武力而改變之領土現狀或附屬政權，亦不得承認任何第三國對原主權國真空地帶之單邊介入；</li>
+      <li><strong>設立</strong>「聯合國撤軍與復國監督機制」，由秘書長指派特別代表，負責調解撤軍時程、監督流亡政府回歸進程，並協助原主權國對其真空領土之和平回歸；</li>
+      <li><strong>決定</strong>持續審議本議題，並要求秘書長於第八回合會期前提交首份執行報告。</li>
+    </ol>
+  </div>
+
+  <div class="draft compromise">
+    <span class="tag">B 版 · 妥協版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第一委員會（安全與裁軍）</p>
+      <p><strong>議題：</strong>戰後領土爭議與駐軍現狀凍結</p>
+      <p><strong>起草國（Sponsors）：</strong>歐盟、中華人民共和國</p>
+      <p><strong>連署國（Signatories）：</strong>俄羅斯、烏克蘭</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>注意到</em> 第六回合戰役後，多處出現外國軍事存在於他國領土之情勢，引發國際社會對未來和平之關切，</p>
+      <p><em>重申</em> 《聯合國憲章》主權平等與不干涉內政原則之普遍適用性，</p>
+      <p><em>認知到</em> 即時撤軍可能造成當地安全真空，須以漸進與多邊協商方式處理，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>呼籲</strong>所有外國駐軍國家自本決議通過之日起，凍結現有駐軍規模，不得增加部隊、基地或裝備；</li>
+      <li><strong>建議</strong>啟動「多邊安全對話論壇」，由相關當事國於 6 個月內展開撤軍可行性與時程之初步協商；</li>
+      <li><strong>確認</strong>合法政府之國際法人格不因暫時失去領土控制而消滅，並繼續享有聯合國會員國全部權利；</li>
+      <li><strong>鼓勵</strong>會員國透過外交途徑協助流亡政府維持運作與保障其人民基本權益；</li>
+      <li><strong>請</strong>秘書長就現存駐軍情勢提交評估報告，作為下回合審議基礎。</li>
+    </ol>
+  </div>
+
+  <!-- ============ DRAFT 2 ============ -->
+  <h3 class="committee" id="draft2">⚓ 第二委員會草案 — 經濟與金融</h3>
+
+  <div class="draft">
+    <span class="tag">A 版 · 強硬版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第二委員會（經濟與金融）</p>
+      <p><strong>議題：</strong>全球戰略海峽多邊自由通行公約；單邊經濟制裁與禁運之國際規範</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、印度共和國</p>
+      <p><strong>連署國（Signatories）：</strong>俄羅斯聯邦、歐盟、澳大利亞</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>深切關注</em> 近期國際社會出現之單邊封鎖海峽威脅以及對特定國家實施全面經濟禁運所引發之嚴重人道與經濟危機，</p>
+      <p><em>重申</em> 《聯合國海洋法公約》第三十八條所確立之「過境通行權」普世適用原則，</p>
+      <p><em>憶及</em> 大會第 2625 號決議所確立「國家不得以經濟、政治或其他措施強迫他國」之原則，</p>
+      <p><em>憂慮</em> 戰略海峽之單邊化將使全球能源與商品供應陷於少數海權強國之政治意志，</p>
+      <p><em>確信</em> 多邊規範是保護中小國家與全球供應鏈不受單邊脅迫之唯一機制，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>宣告</strong>麻六甲海峽、荷姆茲海峽、曼德海峽為「永久性國際公共航道」，任何國家在任何情況下（含戰時與緊急狀態）均不得對商業船運實施單邊封鎖、扣押或歧視性檢查；</li>
+      <li><strong>設立</strong>「國際戰略海峽通行監督機構」（ISMA），由聯合國授權執行通行紀錄管理與爭端調解，總部設於非任一海權強國之中立國；</li>
+      <li><strong>禁止</strong>聯合國任何會員國對他國採取未經安全理事會或本大會三分之二授權之單邊經濟制裁、貿易禁運、二級制裁或金融資產凍結；</li>
+      <li><strong>要求</strong>已實施單邊制裁並造成受制裁國糧食、醫療、能源等人道領域實質損害之國家，應建立賠償與恢復機制，並接受獨立第三方評估；</li>
+      <li><strong>設立</strong>「制裁人道影響評估委員會」，每季審查現存制裁措施之人道影響，並向大會提交報告；</li>
+      <li><strong>呼籲</strong>所有會員國共同抵制任何違反本決議之單邊經濟脅迫行為。</li>
+    </ol>
+  </div>
+
+  <div class="draft compromise">
+    <span class="tag">B 版 · 妥協版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第二委員會（經濟與金融）</p>
+      <p><strong>議題：</strong>戰略海峽通行保障與經濟措施透明度公約</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、日本</p>
+      <p><strong>連署國（Signatories）：</strong>印度、澳大利亞、歐盟</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>重申</em> 戰略海峽自由通行為全球經濟穩定之基石，</p>
+      <p><em>關注</em> 單邊經濟措施缺乏透明度可能引發誤判與升級之風險，</p>
+      <p><em>認知到</em> 主要海峽使用國對航行安全與商業通行有共同利益，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>確認</strong>所有國家船舶於麻六甲海峽、荷姆茲海峽享有不受歧視之通行權；</li>
+      <li><strong>建議</strong>主要海峽使用國（含中、日、印、歐、澳、台等）共同設立「海峽通行協調小組」，定期交換航行安全資訊；</li>
+      <li><strong>要求</strong>任何採取單邊經濟制裁措施之國家，須於 30 日內向聯合國秘書處通報其法律依據、適用範圍與預期人道影響評估；</li>
+      <li><strong>呼籲</strong>會員國於制裁設計時納入「人道豁免條款」，確保糧食、醫療與必要民生物資不受影響；</li>
+      <li><strong>請</strong>秘書長就制裁透明度執行情況每年提交報告。</li>
+    </ol>
+  </div>
+
+  <!-- ============ DRAFT 3 ============ -->
+  <h3 class="committee" id="draft3">💻 第三委員會草案 — 科技與發展</h3>
+
+  <div class="draft">
+    <span class="tag">A 版 · 強硬版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第三委員會（科技與發展）</p>
+      <p><strong>議題：</strong>《全球技術安全共享與不擴散條約》</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、印度共和國</p>
+      <p><strong>連署國（Signatories）：</strong>俄羅斯聯邦、歐盟</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>深切關注</em> 第六回合期間，多國因關鍵高科技遭單邊斷鏈而陷入工業癱瘓與民生危機，</p>
+      <p><em>重申</em> 大會第 41/65 號決議所確立「科技應服務於人類福祉與發展權」之原則，</p>
+      <p><em>憶及</em> 《經濟、社會與文化權利國際公約》第十五條保障「享受科學進步及其應用所產生利益之權利」，</p>
+      <p><em>憂慮</em> 將關鍵科技武器化將造成全球供應鏈分裂、加劇貧富不均並違背可持續發展目標（SDG 9, 17），</p>
+      <p><em>確信</em> 唯有透過多邊技術安全機制，方能保障人類共同的科技發展權利，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>禁止</strong>任何締約國將關鍵高科技（包括但不限於：先進半導體、晶片製程設備、稀土加工技術、人工智慧模型權重、量子計算技術）作為單邊外交脅迫工具，或對特定國家實施系統性、全面性之出口管制；</li>
+      <li><strong>設立</strong>「全球關鍵技術安全評估委員會」（GCTSAC），由聯合國授權，任何超出個案安全考量之多國針對性技術出口管制，須經本委員會多邊審議方具國際法效力；</li>
+      <li><strong>要求</strong>已對他國實施系統性科技斷鏈並造成生產能力實質癱瘓之國家，應提供補償性技術援助、人才培訓計畫或財政賠償，並接受 GCTSAC 監督；</li>
+      <li><strong>設立</strong>「技術受害國申訴機制」，任何因單邊技術管制而受實質損害之國家，得向本大會提交申訴，啟動獨立調查；</li>
+      <li><strong>確認</strong>本決議不適用於明確之軍事用途技術（如武器級晶片、戰略性軍事系統），以區別民用與軍事領域；</li>
+      <li><strong>呼籲</strong>所有會員國共同推動「技術全球公益化」原則，避免關鍵科技成為地緣對抗工具。</li>
+    </ol>
+  </div>
+
+  <div class="draft compromise">
+    <span class="tag">B 版 · 妥協版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第三委員會（科技與發展）</p>
+      <p><strong>議題：</strong>關鍵科技出口管制透明度與多邊協商公約</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、歐盟</p>
+      <p><strong>連署國（Signatories）：</strong>印度、澳大利亞、俄羅斯</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>重申</em> 科技發展權為全球可持續發展目標之核心要素，</p>
+      <p><em>關注</em> 缺乏透明度之單邊技術管制可能對全球供應鏈穩定造成不可預期之衝擊，</p>
+      <p><em>認知到</em> 國家對涉及國家安全之技術享有合理管制權利，但此權利不應被濫用為地緣脅迫工具，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>要求</strong>所有實施關鍵高科技出口管制之國家，須公開其管制清單、適用標準、申訴管道與審議週期；</li>
+      <li><strong>建議</strong>設立「全球技術出口管制透明度平台」，由聯合國貿易暨發展會議（UNCTAD）支援運作；</li>
+      <li><strong>呼籲</strong>各國於設計技術管制時，採取「最小必要原則」，避免對非軍事用途、民生關鍵之技術領域實施全面禁運；</li>
+      <li><strong>鼓勵</strong>主要技術擁有國與技術需求國透過雙邊或多邊對話，建立「關鍵技術人道豁免清單」；</li>
+      <li><strong>請</strong>秘書長於下回合會期前提交全球技術管制現況評估報告。</li>
+    </ol>
+  </div>
+
+  <!-- ============ DRAFT 4 ============ -->
+  <h3 class="committee" id="draft4">🌏 第四委員會草案 — 特別政治與去殖民化</h3>
+
+  <div class="draft">
+    <span class="tag">A 版 · 強硬版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第四委員會（特別政治與去殖民化）</p>
+      <p><strong>議題：</strong>高紅利資源真空地帶之國際共管機制</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、俄羅斯聯邦</p>
+      <p><strong>連署國（Signatories）：</strong>印度、歐盟</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>深切關注</em> 第六回合戰役後，東南亞、歐洲西部、中亞、中東能源走廊及中華人民共和國東北部等多處出現權力真空，存在被單一強權單邊填補之風險，</p>
+      <p><em>重申</em> 大會第 1514 號去殖民化宣言所確立之「人民自決與不受外國強權支配」原則，</p>
+      <p><em>憶及</em> 《聯合國憲章》第七十六條關於託管制度之核心目標——促進該領域居民之政治、經濟、社會與教育進步，</p>
+      <p><em>憂慮</em> 真空地帶若由非區域強權單邊控制，將重演 20 世紀殖民主義模式，違背去殖民化新規範，</p>
+      <p><em>確信</em> 真空地帶須依其性質分類處理——有原主權國者由原國回歸，無原主權國者由區域內鄰近國家共管——方能兼顧主權正當性、地理合理性與多邊制衡，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>確立「真空地帶分類處理原則」</strong>：（a）對於有原主權國之真空地帶（包括中華人民共和國東北部、俄羅斯聯邦東部、歐洲西部諸國），由<strong>原主權國優先回歸</strong>，第三國不得單邊填補；（b）對於無原主權國之真空地帶（東協、中東能源走廊），由<strong>區域內鄰近國家依比例共管</strong>；</li>
+      <li><strong>宣告</strong>東南亞地區真空地帶應由亞太區域內鄰近國家（包括中、日、印、澳及東協原成員代表）依「地理鄰近性、歷史聯繫、人口比例」共同託管；非亞太區域之強權不得單邊建立軍事或行政存在；</li>
+      <li><strong>確認</strong>歐洲西部真空地帶應由歐洲區域內國家及歐盟主導之多邊機制管理，符合對稱原則；</li>
+      <li><strong>要求</strong>中東主要能源基礎設施應置於聯合國能源安全機構之多邊監督下，並設立包含主要消費國（中、日、印、歐）之諮詢理事會；</li>
+      <li><strong>禁止</strong>任何大國藉由填補真空地帶擴張其軍事影響力，包括設立永久軍事基地、部署戰鬥部隊或派遣軍事顧問；違者本大會有權以三分之二多數要求撤離。本條款明確涵蓋所有現存真空地帶；</li>
+      <li><strong>規定</strong>真空地帶之經濟紅利應依共管比例（或原主權國主權）分配，避免單一強權壟斷資源與市場；</li>
+      <li><strong>設立</strong>「真空地帶託管監督委員會」，由聯合國秘書長指派代表，定期審查共管執行情況與原主權國回歸進程。</li>
+    </ol>
+  </div>
+
+  <div class="draft compromise">
+    <span class="tag">B 版 · 妥協版</span>
+    <div class="header-meta">
+      <p><strong>委員會：</strong>第四委員會（特別政治與去殖民化）</p>
+      <p><strong>議題：</strong>真空地帶非軍事化與多邊諮商機制</p>
+      <p><strong>起草國（Sponsors）：</strong>中華人民共和國、歐盟</p>
+      <p><strong>連署國（Signatories）：</strong>印度、俄羅斯、烏克蘭</p>
+    </div>
+
+    <div class="preamble">
+      <p><em>聯合國特別大會，</em></p>
+      <p><em>注意到</em> 第六回合後出現之真空地帶情勢，須以多邊機制避免進一步緊張，</p>
+      <p><em>重申</em> 主權平等與不干涉內政原則之普遍適用，</p>
+      <p><em>強調</em> 區域穩定符合所有國家之共同利益，</p>
+    </div>
+
+    <ol class="operative">
+      <li><strong>呼籲</strong>所有國家承諾不在現有真空地帶建立永久軍事基地或部署戰鬥部隊；</li>
+      <li><strong>建議</strong>就東南亞、歐洲西部、中東能源走廊等真空地帶，分別設立「區域多邊諮商論壇」，由相關區域國家與主要關涉國共同參與；</li>
+      <li><strong>鼓勵</strong>真空地帶之經濟發展與資源開發採取多邊投資模式，避免單一國家獨占；</li>
+      <li><strong>請</strong>秘書長協助召開首次區域諮商論壇預備會議；</li>
+      <li><strong>決定</strong>於下回合審議真空地帶共管之具體制度安排。</li>
+    </ol>
+  </div>
+
+</section>
+
+<!-- ==================== PART 4 ==================== -->
+<section class="part" id="part4">
+  <h2><span class="num">肆</span>走廊外交策略與跨議題交換矩陣</h2>
+
+  <h4>4.1 三大陣營預測</h4>
+  <table>
+    <thead>
+      <tr><th>陣營</th><th>組成</th><th>核心立場</th><th>票數</th><th>對中策略</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>陣營 A · 海權既得利益</strong></td>
+        <td>美、日、澳、台</td>
+        <td>捍衛海峽優勢、維持技術掌控、鞏固俄東占領現狀</td>
+        <td><strong>4 票</strong></td>
+        <td>分化（拉澳脫離、議題二與日合作）</td>
+      </tr>
+      <tr>
+        <td><strong>陣營 B · 受害國反制</strong></td>
+        <td>中、印、俄</td>
+        <td>反單邊制裁、反技術封鎖、撤占領軍、復國保障</td>
+        <td><strong>3 票</strong></td>
+        <td>固守核心，深化議題二、三聯盟</td>
+      </tr>
+      <tr>
+        <td><strong>陣營 C · 真空管理擺盪</strong></td>
+        <td>歐盟、烏克蘭</td>
+        <td>歐西復國、流亡政府保障、真空地帶多邊託管</td>
+        <td><strong>2 票</strong></td>
+        <td><strong>關鍵爭取對象</strong>，至少拉一票過半</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    <strong>過半路徑：</strong>陣營 B（3）+ 歐盟（1）+ 烏克蘭 OR 澳洲（1）= <strong>5/9 過半</strong>。
+    若能拉攏歐盟 + 烏克蘭兩者，達 6/9 即觸發 2/3 多數，可通過具強制力之決議。
+  </div>
+
+  <h4>4.2 跨議題利益交換矩陣</h4>
+  <table>
+    <thead>
+      <tr><th style="width:22%">中國付出</th><th style="width:22%">換取目標</th><th style="width:12%">對象國</th><th>具體交換條件</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>議題一支持流亡政府復國條文 + 凍結現狀條款</td>
+        <td>議題二反制裁草案連署 + 議題四歐西對稱原則</td>
+        <td><strong>歐盟</strong>（第一優先）</td>
+        <td>歐盟須加入中印俄受害者陣營，並承諾於議題四以「對稱原則」支持東協共管</td>
+      </tr>
+      <tr>
+        <td>議題二麻六甲自由通行版本納入日本立場</td>
+        <td>議題三不設「中國技術例外條款」</td>
+        <td><strong>日本</strong></td>
+        <td>日本作為海運生命線最重者，須選擇全球規則而非美方陣營</td>
+      </tr>
+      <tr>
+        <td>議題四東協共管中讓出 1 觀察員席次</td>
+        <td>議題三科技委連署支持</td>
+        <td><strong>台灣</strong>（高風險）</td>
+        <td>若台灣拒絕，立即轉為對抗策略並由中印俄主導科技議題；測試上限</td>
+      </tr>
+      <tr>
+        <td>議題一支持烏克蘭歐西復國訴求</td>
+        <td>議題四不阻撓亞太區域共管</td>
+        <td><strong>烏克蘭</strong></td>
+        <td>烏克蘭至少保持中立棄權，不投反對票</td>
+      </tr>
+      <tr>
+        <td>議題二納入「資源農產出口安全」條款</td>
+        <td>議題三反技術封鎖連署</td>
+        <td><strong>澳洲</strong></td>
+        <td>澳洲須脫離陣營 A，至少於議題二、三投贊成或棄權</td>
+      </tr>
+      <tr>
+        <td>議題四支持俄方中亞「地理鄰近性」原則</td>
+        <td>議題一俄為起草國 + 議題三連署</td>
+        <td><strong>俄羅斯</strong></td>
+        <td>確認核心同盟關係，避免俄方因中亞議題與中產生分歧</td>
+      </tr>
+      <tr>
+        <td>議題三承諾印度共同起草地位</td>
+        <td>議題二、四全程連署</td>
+        <td><strong>印度</strong></td>
+        <td>強化「受害者陣營」道德核心，分擔主導風險</td>
+      </tr>
+      <tr>
+        <td>議題一支持俄東 + 歐西雙重原主權國回歸</td>
+        <td>議題一、四確立中國東北優先回歸權</td>
+        <td><strong>俄羅斯、歐盟</strong>（捆綁）</td>
+        <td>「三受害方共同起草」策略：將中俄歐三方領土訴求綁為一個原則，使任何反對都等同同時得罪三方</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>核心戰術：三受害方共同起草策略</strong><br>
+    中國東北、俄東、歐西為當前三大原主權國真空。若中、俄、歐三方在議題一共同起草「原主權國優先回歸原則」，則：（1）三方各自的領土回歸法理被一次確立；（2）任何反對者必須同時挑戰三大國；（3）烏克蘭基於同情歐西必須至少棄權；（4）印度基於原則必然支持。此為最高效率之過半路徑。
+  </div>
+
+  <h4>4.3 委員會磋商發言策略（目標 5 次有效發言 = 30 分滿分）</h4>
+  <table>
+    <thead>
+      <tr><th style="width:8%">序</th><th style="width:18%">時機</th><th style="width:30%">主題</th><th>戰術重點</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>第 1 次</td>
+        <td>立場交鋒首輪</td>
+        <td>陳述中國總體立場 + 引用守勢現實主義</td>
+        <td>建立「受害者—自衛」敘事框架，定調中國非威脅者</td>
+      </tr>
+      <tr>
+        <td>第 2 次</td>
+        <td>議題討論初段</td>
+        <td>提出具體條文方向，公開邀請印度、俄羅斯連署</td>
+        <td>展現起草國能力與多邊號召力，鎖定核心盟友</td>
+      </tr>
+      <tr>
+        <td>第 3 次</td>
+        <td>反駁回合</td>
+        <td>針對美國 / 日台立場具體條文逐項反駁</td>
+        <td>援引國際法（憲章第 2 條、海洋法第 38 條），不流於口水</td>
+      </tr>
+      <tr>
+        <td>第 4 次</td>
+        <td>妥協協商階段</td>
+        <td>提出 B 版妥協方案，公開向歐盟伸出橄欖枝</td>
+        <td>展現「建設性大國」姿態，分化陣營 A</td>
+      </tr>
+      <tr>
+        <td>第 5 次</td>
+        <td>表決前最終</td>
+        <td>最終立場聲明 + 宣告草案連署完成</td>
+        <td>引用建構主義新規範論述，將中國立場提升至「歷史正當性」高度</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>4.4 走廊外交禁區與紀律</h4>
+  <div class="callout danger">
+    <ol>
+      <li><strong>不公開宣稱「反美聯盟」</strong>——所有對抗均以「維護國際公平秩序」為框架。</li>
+      <li><strong>不主張「中國填補東協」</strong>——一律使用「亞太區域共管」「去殖民化原則」措辭。</li>
+      <li><strong>對台代表保持程序性禮貌</strong>——避免引發其他國家對「中國威脅論」之同情票轉向。</li>
+      <li><strong>不在公開場合洩漏走廊交易內容</strong>——僅於雙邊密談承諾，公開發言維持原則性論述。</li>
+      <li><strong>不過度承諾</strong>——所有交換籌碼須評估是否確實能由中國單方履行，避免後續被指控背信。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== PART 5 ==================== -->
+<section class="part" id="part5">
+  <h2><span class="num">伍</span>遵約╱毀約情境分析</h2>
+
+  <h4>5.1 三種情境推演</h4>
+  <table>
+    <thead>
+      <tr><th style="width:18%">情境</th><th style="width:30%">條件</th><th>中國應對</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. 完全勝利</strong></td>
+        <td>中國主導之 A 版草案於議題二、三通過（5–6票），議題一、四至少 B 版通過</td>
+        <td>全力遵約，並要求建立執行監督機制；公開讚揚多邊主義勝利，鞏固「規範企業家」身分</td>
+      </tr>
+      <tr>
+        <td><strong>B. 部分勝利</strong></td>
+        <td>議題二、三 B 版通過，議題一、四遭否決或僅原則性宣示</td>
+        <td>遵約已通過部分，於下回合會期持續推動未通過議題；於議題四以雙邊協商方式繞道執行</td>
+      </tr>
+      <tr>
+        <td><strong>C. 重大失利</strong></td>
+        <td>陣營 A（4）+ 烏克蘭（1）= 5 票過半，強行通過對中不利條文（如承認美軍占領、設置中國技術例外）</td>
+        <td>啟動<strong>「毀約防禦論述」</strong>（見 5.2），保留法律與外交反制空間</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>5.2 毀約情境之防禦論述（最壞情況聲明草稿）</h4>
+  <div class="callout danger">
+    <p style="font-style:italic;line-height:1.9">
+      「主席先生、各位代表：</p>
+    <p style="font-style:italic;line-height:1.9">
+      中華人民共和國代表團對本次決議文之通過深表遺憾。基於以下三項理由，本國代表鄭重宣告，<strong>不承認此決議文對中華人民共和國之法律拘束力</strong>，並保留依國際法採取一切必要手段以捍衛國家主權與生存利益之權利：</p>
+    <p style="font-style:italic;line-height:1.9">
+      <strong>第一</strong>，本決議文明顯違反《聯合國憲章》第二條第一項主權平等原則與第七項互不干涉內政原則。將少數海權強國之占領現狀條約化、將特定國家之技術優勢制度化，係對憲章根本精神之背離；中國援引《維也納條約法公約》第五十三條，主張違反強行法（jus cogens）之條約條款自始無效。</p>
+    <p style="font-style:italic;line-height:1.9">
+      <strong>第二</strong>，本決議文之表決過程，未充分考量印度、俄羅斯、歐盟等受影響當事國之合理關切，違反《聯合國憲章》第十條至第十四條關於大會審議應促進「國際合作與和平解決爭端」之根本目的。一個僅以最低過半票數通過、卻嚴重損害多個會員國生存利益之決議，其政治正當性本身即存疑。</p>
+    <p style="font-style:italic;line-height:1.9">
+      <strong>第三</strong>，本決議文之通過，恰恰印證了現行國際秩序偏袒少數海權強國之結構性不公，是對全球南方國家正當利益之公然踐踏。<strong>特別應指出者，中華人民共和國東北部目前處於戰役後之真空狀態，係中國固有領土。任何意圖否認中國對東北部主權延續、或允許第三國介入此一真空之條款，均為對中國領土完整之直接侵犯，中國保留採取一切必要手段予以反制之權利。</strong>中國將持續在聯合國框架內，與印度、俄羅斯、歐盟及一切認同公平正義之國家共同努力，推動秩序之糾正與重構。</p>
+    <p style="font-style:italic;line-height:1.9">
+      中國代表團相信，歷史將證明，<strong>真正符合人類共同未來的，是多邊主義與主權平等的原則，而非單邊霸權與雙重標準</strong>。本國代表保留就此議題於下回合會期重新審議之權利，並要求將本聲明全文列入會議正式紀錄。</p>
+    <p style="font-style:italic;line-height:1.9">謝謝主席。」</p>
+  </div>
+
+  <h4>5.3 毀約論述之國際法依據總表</h4>
+  <table>
+    <thead>
+      <tr><th>法源</th><th>條款</th><th>援引重點</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>《聯合國憲章》</td><td>第 2 條 1、4、7 項</td><td>主權平等、禁止武力、不干涉內政</td></tr>
+      <tr><td>《聯合國憲章》</td><td>第 10–14 條</td><td>大會權限應促進國際合作之根本目的</td></tr>
+      <tr><td>《維也納條約法公約》</td><td>第 53 條</td><td>違反強行法之條約無效</td></tr>
+      <tr><td>《聯合國海洋法公約》</td><td>第 38 條</td><td>海峽過境通行權之普世適用</td></tr>
+      <tr><td>大會決議 1514 號</td><td>1960</td><td>去殖民化、不得以任何形式干涉他國內政</td></tr>
+      <tr><td>大會決議 2625 號</td><td>1970</td><td>禁止經濟、政治脅迫</td></tr>
+      <tr><td>《經社文公約》</td><td>第 15 條</td><td>科技進步利益享有權</td></tr>
+    </tbody>
+  </table>
+
+  <h4>5.4 毀約後之長期戰略</h4>
+  <ol>
+    <li><strong>外交孤立反擊：</strong>於下回合會期前，以中印俄歐受害者陣營名義提出「決議覆議」程序動議。</li>
+    <li><strong>建立平行機制：</strong>於陣營 B 內部建立「反單邊制裁互助公約」「技術受害國聯盟」等平行多邊建制。</li>
+    <li><strong>輿論戰持續推進：</strong>持續以「全球南方代言人」身分塑造國際輿論，瓦解陣營 A 之正當性基礎。</li>
+    <li><strong>軍力重建窗口：</strong>利用毀約之外交緊張，向國內爭取軍力重建之政治授權（陸軍 1 → 目標 3、海軍 0 → 目標 2）。</li>
+  </ol>
+
+  <div class="principle" style="font-size:16px;margin-top:24px">
+    「以條約捆綁強國、以規範防禦霸權、以時間換空間」
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div>中華人民共和國代表團 · 聯合國特別大會模擬 · 2026 春季</div>
+  <div>National Yang Ming Chiao Tung University · 國際關係課程</div>
+  <div class="quote">「弱國無外交，但中國以外交謀生存。」</div>
+</footer>
+
+<a href="#" class="back-top" title="回到頂端">↑</a>
+
+</body>
+</html>

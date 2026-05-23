@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聯合國特別大會模擬 — 規則總整理</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --ink:#1c2433;
+    --ink-soft:#4a5468;
+    --line:#e1e6ef;
+    --c1:#2b4a8b;   /* 深藍 */
+    --c2:#0e7f6c;   /* 綠 */
+    --c3:#a35200;   /* 橘棕 */
+    --c4:#8a1e5c;   /* 紫紅 */
+    --c5:#33485e;   /* 灰藍 */
+    --warn-bg:#fff4e0;
+    --warn-bd:#e3a847;
+    --tip-bg:#e8f3ff;
+    --tip-bd:#5b8dc9;
+    --hi-bg:#fff8d6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;
+  }
+  header{
+    background:linear-gradient(135deg,#1f3568,#2b4a8b 55%,#3b6cb0);
+    color:#fff;padding:36px 28px;
+  }
+  header .wrap{max-width:1180px;margin:0 auto}
+  header .tag{
+    display:inline-block;background:rgba(255,255,255,.18);
+    padding:4px 12px;border-radius:99px;font-size:13px;letter-spacing:.5px;margin-bottom:10px;
+  }
+  header h1{margin:0 0 8px;font-size:28px;letter-spacing:.5px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  main{max-width:1180px;margin:0 auto;padding:28px}
+  section{margin-bottom:34px}
+  h2{
+    font-size:21px;margin:0 0 14px;padding:10px 14px;
+    border-left:6px solid var(--c1);background:#fff;border-radius:6px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  h3{font-size:16px;margin:0 0 10px;color:var(--c1)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;box-shadow:0 1px 2px rgba(20,30,60,.04);
+  }
+  .card.accent-1{border-top:4px solid var(--c1)}
+  .card.accent-2{border-top:4px solid var(--c2)}
+  .card.accent-3{border-top:4px solid var(--c3)}
+  .card.accent-4{border-top:4px solid var(--c4)}
+  .card.accent-5{border-top:4px solid var(--c5)}
+  .pill{
+    display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;
+    background:#eef2f9;color:var(--c1);margin-right:6px;
+  }
+  .pill.green{background:#e2f3ee;color:var(--c2)}
+  .pill.orange{background:#fbeede;color:var(--c3)}
+  .pill.red{background:#f6e2eb;color:var(--c4)}
+  .pill.gray{background:#e9edf2;color:var(--c5)}
+  table{
+    width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,30,60,.05);font-size:14.5px;
+  }
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#eef2f9;color:var(--c1);font-weight:600;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .timeline{position:relative;padding-left:22px;border-left:3px solid var(--c1)}
+  .tl-item{margin-bottom:14px;position:relative}
+  .tl-item::before{
+    content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;
+    background:var(--c1);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--c1);
+  }
+  .tl-time{font-weight:700;color:var(--c1);font-size:14px}
+  .tl-title{font-weight:600;margin:2px 0 4px}
+  .tl-desc{font-size:14px;color:var(--ink-soft)}
+  .callout{
+    border-radius:10px;padding:14px 16px;font-size:14.5px;
+  }
+  .callout.warn{background:var(--warn-bg);border-left:5px solid var(--warn-bd)}
+  .callout.tip{background:var(--tip-bg);border-left:5px solid var(--tip-bd)}
+  .hi{background:var(--hi-bg);padding:1px 4px;border-radius:3px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:6px;
+    background:#1f3568;color:#fff;font-size:12.5px;font-weight:600;
+  }
+  ul{margin:6px 0 0 18px;padding:0}
+  ul li{margin-bottom:4px}
+  .doc-sample{
+    background:#fbfcfe;border:1px dashed #b8c3d8;border-radius:10px;padding:16px 20px;
+    font-family:"Noto Serif TC","PingFang TC",serif;line-height:1.9;font-size:15px;
+  }
+  .doc-sample .head{margin-bottom:10px}
+  .doc-sample .head div{margin-bottom:2px}
+  .doc-sample .preamble{font-style:italic;color:#3a3a3a;margin:10px 0;padding-left:6px}
+  .doc-sample ol{padding-left:22px;margin:6px 0}
+  .doc-sample ol li{margin-bottom:6px}
+  .kbd{
+    background:#eef2f9;border:1px solid #d6dde9;border-bottom-width:2px;
+    border-radius:5px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+  }
+  .score-bar{
+    height:10px;background:#eef2f9;border-radius:99px;overflow:hidden;margin-top:6px;
+  }
+  .score-bar > span{display:block;height:100%;background:linear-gradient(90deg,#2b4a8b,#5b8dc9)}
+  footer{padding:20px 28px;color:#7a8395;font-size:13px;text-align:center}
+  @media (max-width:680px){
+    header h1{font-size:22px}
+    h2{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">2026 春季 · 國立陽明交通大學 · 國際關係課程</span>
+    <h1>聯合國特別大會模擬 — 規則總整理</h1>
+    <p>指導教授：邱奕宏 副教授　｜　活動時程：May 25 &amp; June 1（共 200 分鐘）　｜　本文件整併「議程規則說明」與「議事手冊與活動指南」兩份官方文件。</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. 活動背景 ============ -->
+<section>
+  <h2>壹、活動背景與會議目的</h2>
+  <div class="grid g2">
+    <div class="card accent-1">
+      <h3>背景定位</h3>
+      <p>本會議為「<strong>全球權力博弈遊戲</strong>」的<strong>外交斡旋延續階段</strong>。談判將基於遊戲<strong>第六回合結束後（第七回合起始前）</strong>的地緣政治與軍力版圖現況展開。</p>
+      <p>各國代表團須在<strong>聯合國大會主權平等（一國一票）</strong>的法律架構下，透過外交斡旋將本國利益轉化為具國際法效力的決議文。</p>
+    </div>
+    <div class="card accent-2">
+      <h3>會議目的與預期成果</h3>
+      <ul>
+        <li><strong>會議目的：</strong>在「叢林法則」邊緣挽救國際秩序，透過多邊外交重新確立各國地緣邊界、資源分配與經濟規則。</li>
+        <li><strong>預期成果：</strong>大會最終整併各方意見，表決通過一份或多份綜合性的《<strong>聯合國大會決議文</strong>》，作為新國際法框架，直接影響後續國際局勢。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 四大委員會 ============ -->
+<section>
+  <h2>貳、四大委員會議題（4 個核心戰場）</h2>
+  <p style="color:var(--ink-soft);margin-top:-6px">各組代表團（4–6 人）須派代表分別參與以下四個<strong>平行委員會</strong>進行專業談判。</p>
+  <div class="grid g4">
+    <div class="card accent-1">
+      <span class="pill">第一委員會</span>
+      <h3>安全與裁軍</h3>
+      <p>戰後領土重新劃界方案；失去全數陸軍之流亡政府（如歐盟、印度現狀）之<strong>國際承認與復國權利</strong>保障。</p>
+    </div>
+    <div class="card accent-2">
+      <span class="pill green">第二委員會</span>
+      <h3>經濟與金融</h3>
+      <p>全球戰略海峽（<strong>麻六甲、荷姆茲</strong>）多邊自由通行公約；規範單邊經濟制裁與禁運特權之限制。</p>
+    </div>
+    <div class="card accent-3">
+      <span class="pill orange">第三委員會</span>
+      <h3>科技與發展</h3>
+      <p>針對關鍵高科技（如<strong>半導體晶片</strong>）斷鏈與癱瘓權力進行國際建制規範；草擬《全球技術安全共享與不擴散條約》。</p>
+    </div>
+    <div class="card accent-4">
+      <span class="pill red">第四委員會</span>
+      <h3>特別政治與去殖民化</h3>
+      <p>處理高額資源紅利爭議地帶（<strong>中東、東協</strong>）之<strong>國際共管機制</strong>，防止單一強權過度擴張。</p>
+    </div>
+  </div>
+  <div class="callout tip" style="margin-top:14px">
+    <strong>議事形式 — 有主持磋商 (Moderated Caucus)：</strong>
+    各委員會全面採用有主持磋商。代表須<strong>舉起國家牌或舉手</strong>，經主席（秘書長）點名後始得發言，<strong>每次發言限 1 分鐘</strong>，藉此明確表態、激烈交鋒，並為後續草案連署尋找盟友。
+  </div>
+</section>
+
+<!-- ============ 3. 秘書長 ============ -->
+<section>
+  <h2>參、聯合國秘書長（大會主席）特殊規範</h2>
+  <p style="color:var(--ink-soft);margin-top:-6px">由其中一個國家推派一位同學擔任。</p>
+  <div class="grid g3">
+    <div class="card accent-5">
+      <h3>① 議事中立原則</h3>
+      <p>秘書長在全會辯論與表決程序中必須<strong>絕對超脫於原本國立場</strong>，公正點名各國代表發言、掌控會議節奏。</p>
+    </div>
+    <div class="card accent-5">
+      <h3>② 草案整併職權</h3>
+      <p>在指導老師全力協助下，<strong>主持「大螢幕文字協作與整併」</strong>，引導各國妥協，將分散草案融合成最終表決版本。</p>
+    </div>
+    <div class="card accent-5">
+      <h3>③ 計分保障</h3>
+      <p>個人表現分數依其主持的<strong>程序流暢度、中立性與整併貢獻</strong>給分（<strong>直接保障優異基礎分</strong>），不影響其母國原有的團體分數。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 時程 ============ -->
+<section>
+  <h2>肆、會議時程（兩週共 200 分鐘）</h2>
+
+  <div class="grid g2">
+    <div class="card accent-1">
+      <h3>📅 第一天 May 25 — 立場交鋒與議題深耕（100 分鐘）</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">00–20"</div>
+          <div class="tl-title">全會開幕與立場演說 (Plenary Session)</div>
+          <div class="tl-desc">秘書長主持，各國團長依發言名單發表 <strong>1.5 分鐘</strong>總體立場演說（例：歐盟強烈要求復國；美國捍衛既得利益）。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">20–80"</div>
+          <div class="tl-title">分組委員會談判 — 有主持磋商</div>
+          <div class="tl-desc">大會暫停，學生散開至四個委員會平行運作。代表針對特定危機進行 <strong>1 分鐘</strong>限時發言與激烈辯論。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">80–100"</div>
+          <div class="tl-title">非正式協商與草案連署 (Lobbying / Unmoderated Caucus)</div>
+          <div class="tl-desc">場內自由走動，各組重新集結（代表團合體），跨議題進行私下利益交換（例：「中國在科技委支持台灣，換取台灣在安全委反對美國」）。時間到後凍結協商，繳交既有草案給助教。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card accent-3">
+      <h3>📅 第二天 June 1 — 決議整併、辯論與表決（100 分鐘）</h3>
+      <div class="timeline" style="border-left-color:var(--c3)">
+        <div class="tl-item">
+          <div class="tl-time" style="color:var(--c3)">00–30"</div>
+          <div class="tl-title">草案提交與整併 (Draft Merging Session)</div>
+          <div class="tl-desc">各陣營將連署完成的草案打字提交。秘書長在老師協助下，於教室大螢幕上將相似草案逐條對比與條文整併，產出最終 <strong>2–3 份</strong>綜合性決議草案。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time" style="color:var(--c3)">30–70"</div>
+          <div class="tl-title">全會復會 — 正式辯論與修正案攻防 (Debate on Draft Resolutions)</div>
+          <div class="tl-desc">各國團長針對螢幕上的最終決議草案發表贊成或反對意見，可公開提出 <strong>修正動議 (Amendments)</strong>，要求新增、修改或刪除特定句子。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time" style="color:var(--c3)">70–85"</div>
+          <div class="tl-title">大會表決程序 (Voting Procedure) — 主權平等制</div>
+          <div class="tl-desc">議場關閉，<strong>禁止任何交流</strong>。一國一票，依序對修正案、決議草案進行實質表決，<strong>過半數（5 票）或三分之二多數（6 票）</strong>贊成即正式通過、晉升為國際法。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time" style="color:var(--c3)">85–100"</div>
+          <div class="tl-title">遵約／毀約博弈與教師講評 (Debriefing)</div>
+          <div class="tl-desc">決議通過後，各國須公開宣告「<strong>遵約（放棄利益以保外交聲望）</strong>」或「<strong>毀約（不理條約以保實力）</strong>」；教授結算最終版圖與條約影響並進行期末講評。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 會前準備 ============ -->
+<section>
+  <h2>伍、會前準備：兩份備忘錄</h2>
+  <div class="callout warn">
+    <strong>撰寫時間基準：</strong>兩份備忘錄皆必須基於<strong>會議前最後一回合（即第七回合）起始前</strong>的領土與軍力現況撰寫。
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card accent-1">
+      <span class="badge">每組 1 份 ｜ 約 2 頁</span>
+      <h3 style="margin-top:10px">① 國家立場備忘錄 (Team Position Paper)</h3>
+      <p>由代表團團長（統籌者）負責彙整，內容必須包含：</p>
+      <ul>
+        <li><strong>總體國家目標：</strong>基於現有領土與軍力現狀，本國在大會最渴望達成的戰略目標。</li>
+        <li><strong>談判底線與結盟策略：</strong>絕對無法退讓的利益、預計拉攏的國家、如何應對敵對陣營。</li>
+        <li><strong>四大議題的總體立場：</strong>對四個委員會議題的基本態度。</li>
+      </ul>
+    </div>
+    <div class="card accent-2">
+      <span class="badge" style="background:var(--c2)">每人 1 份 ｜ 約 1 頁</span>
+      <h3 style="margin-top:10px">② 個人議題分析備忘錄 (Individual Issue Memo)</h3>
+      <p>由各委員會代表針對自己負責議題撰寫，內容必須包含：</p>
+      <ul>
+        <li><strong>議題重要性：</strong>對我國生存或擴張的直接影響。</li>
+        <li><strong>具體談判訴求：</strong>希望在決議文中加入的具體條文（如要求特定國家自某地撤軍、開放特定海峽）。</li>
+        <li><strong>妥協與交換籌碼：</strong>願意讓步什麼、用什麼與他國交換。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 議事規則 ============ -->
+<section>
+  <h2>陸、議事規則與點程序術語</h2>
+
+  <div class="grid g2">
+    <div class="card accent-5">
+      <h3>① 基本禮儀</h3>
+      <ul>
+        <li><strong>第三人稱稱呼：</strong>不得使用「我」或「你」，必須一律自稱為「<strong>本國代表</strong>」或「<strong>XX 國代表</strong>」。</li>
+        <li><strong>發言申請：</strong>在有主持磋商中，需<strong>舉起國家牌或舉手</strong>，經主席（秘書長）點名後始得發言。</li>
+      </ul>
+      <div class="callout warn" style="margin-top:10px;font-size:14px">
+        <strong>❌ 錯誤範例：</strong>「我覺得你上一回合打我非常不合邏輯。」<br>
+        <strong>✅ 正確範例：</strong>「本國代表認為，XX 國代表上週採取的單邊軍事擴張，嚴重違反了聯合國維護和平之宗旨。」
+      </div>
+    </div>
+
+    <div class="card accent-5">
+      <h3>② 核心議事程序與點程序術語</h3>
+      <table>
+        <thead><tr><th>術語（中／英）</th><th>使用時機</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>程序問題點</strong><br><span class="kbd">Point of Order</span></td>
+            <td>認為主席點名／計時或他國發言<strong>嚴重違反議事規則</strong>時提出。</td>
+          </tr>
+          <tr>
+            <td><strong>個人特權點</strong><br><span class="kbd">Point of Personal Privilege</span></td>
+            <td>外在環境影響代表會議進行時（例：冷氣故障、他國音量過低聽不清）。</td>
+          </tr>
+          <tr>
+            <td><strong>諮詢點</strong><br><span class="kbd">Point of Information</span></td>
+            <td>對議程進度、提案截止時間或會議程序感到疑惑時，向秘書長尋求澄清。</td>
+          </tr>
+          <tr>
+            <td><strong>動議進入非正式磋商</strong><br><span class="kbd">Motion to enter Unmoderated Caucus</span></td>
+            <td>提議暫停正式會議，開放場內自由走動游說，<strong>需說明總時間</strong>（如 15 分鐘）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 草案門檻 ============ -->
+<section>
+  <h2>柒、決議草案：提案門檻與起草計分</h2>
+
+  <div class="callout tip">
+    <strong>降低門檻原則：</strong>為鼓勵同學積極參與多邊協商，本次大會草案成案門檻大幅放寬。<span class="hi">只要議案成功跨過門檻提交大會，不論最終表決通過與否，皆可獲得「外交與草案貢獻分」。</span>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card accent-1">
+      <span class="pill">Sponsor</span>
+      <h3>起草國</h3>
+      <p>負責草案核心條文之實際撰寫、架構規劃並發起遊說。</p>
+      <p><strong>每份草案限 1–2 個起草國。</strong></p>
+      <p style="margin-top:8px"><span class="badge">20 分滿分</span></p>
+    </div>
+    <div class="card accent-2">
+      <span class="pill green">Signatory</span>
+      <h3>連署國</h3>
+      <p>支持將此草案送交大會公開討論與整併。<br>連署 ≠ 最終表決必投贊成票。</p>
+      <p><strong>每份草案最少需 2 個連署國。</strong></p>
+      <p style="margin-top:8px"><span class="badge" style="background:var(--c2)">18 分</span></p>
+    </div>
+    <div class="card accent-3">
+      <span class="pill orange">門檻總結</span>
+      <h3>1 + 2 制</h3>
+      <p>全場 9 個國家中，只要集滿 <strong>3 國</strong>（<strong>1 起草 + 2 連署</strong>）簽名簽署，該草案即可合法成立，送交大會投影。</p>
+      <p style="margin-top:8px"><span class="badge" style="background:var(--c3)">普通參與 10–15 分</span></p>
+    </div>
+  </div>
+
+  <div class="card accent-5" style="margin-top:14px">
+    <h3>草案整併與修正</h3>
+    <ul>
+      <li>第二週，秘書長與老師會檢視所有提交草案，若內容相似則召集相關起草國進行「<strong>整併協商</strong>」，最終產出 2–3 份競爭性 (competing) 綜合草案。</li>
+      <li>各國可在全會辯論時口頭提出「<strong>修正動議</strong>」（要求新增或刪除某條文）：原起草國皆同意則直接納入；不同意則針對該修正案進行<strong>實質表決</strong>。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8. 草案寫作規範 ============ -->
+<section>
+  <h2>捌、決議草案寫作規範</h2>
+
+  <div class="grid g2">
+    <div class="card accent-1">
+      <h3>① 前言部分 (Preambular Clauses)</h3>
+      <p>闡述發起此項法規的<strong>背景理由、對局勢的擔憂、重申過去的和平宣言</strong>。</p>
+      <ul>
+        <li>每段開頭必須使用「<strong>動詞分詞</strong>」<br>（例：<em>深切關注、重申、回顧、意識到、憂慮</em>）</li>
+        <li>每段結尾一律使用「<strong>逗號</strong>」</li>
+      </ul>
+    </div>
+    <div class="card accent-2">
+      <h3>② 執行部分 (Operative Clauses)</h3>
+      <p>列出大會要求各國遵守的<strong>具體行動方案</strong>。</p>
+      <ul>
+        <li>標記<strong>阿拉伯數字序號</strong></li>
+        <li>開頭使用「<strong>限定動詞</strong>」（例：<em>呼籲、要求、建議</em>）</li>
+        <li>每段結尾使用「<strong>分號</strong>」，最後一項條文結尾用「<strong>句號</strong>」</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px;color:var(--c1)">📜 正式撰寫範本（科技與安全綜合提案）</h3>
+  <div class="doc-sample">
+    <div class="head">
+      <div><strong>委員會：</strong>大會全會特別會議</div>
+      <div><strong>議題：</strong>戰後全球新秩序重建與關鍵航道、科技安全規範方案</div>
+      <div><strong>起草國 (Sponsors)：</strong>台灣、烏克蘭</div>
+      <div><strong>連署國 (Signatories)：</strong>澳洲、印度、歐盟</div>
+    </div>
+
+    <div style="border-top:1px solid #d8dfec;margin:10px 0"></div>
+
+    <p>聯合國特別大會，</p>
+    <div class="preamble">
+      <em>深切關注</em> 過去數週全球因地緣政治衝突所引發之大規模領土變更與主權動盪，<br>
+      <em>重申</em> 聯合國憲章對於維持國際和平、捍衛實體國家與流亡政府合法權益之基本承諾，<br>
+      <em>憂慮</em> 晶片關鍵供應鏈單邊斷鏈權力之濫用，以及國際主要海峽實施單邊能源禁運對全球供應鏈之重創，
+    </div>
+
+    <ol>
+      <li><em>呼籲</em> 全體成員國立刻停止一切形式之單邊武力侵略，並重申尊重國際公認之國家邊界；</li>
+      <li><em>要求</em> 控制戰略海峽之海權強國，在任何情況下皆不得無故凍結、扣押或實施非人道之能源禁運物資封鎖，以維護全球公海航行自由；</li>
+      <li><em>建議</em> 建立「全球關鍵半導體與高科技安全互助公約體系」，非經大會 2/3 多數同意，任何經濟體不得單邊採取歧視性科技禁運手段。</li>
+    </ol>
+  </div>
+
+  <div class="callout tip" style="margin-top:14px">
+    <strong>操作小提醒：</strong>第一天跑桌談判時建議在 <strong>Word</strong> 中開啟行數以利對比修正；第二天則統一上傳至 <strong>Google 雲端共享文件</strong>進行數位整併。
+  </div>
+</section>
+
+<!-- ============ 9. 草案流向 ============ -->
+<section>
+  <h2>玖、決議草案的正確流向：從「單一委員會」到「陣營綜合打包」</h2>
+  <p style="color:var(--ink-soft);margin-top:-6px">為了讓 9 個國家、四個委員會的複雜討論能高效收攏，文件的誕生與整併應循「<strong>由分到合、由合到爭</strong>」的四部曲：</p>
+  <div class="grid g2">
+    <div class="card accent-1">
+      <h3>1️⃣ 第一天（前 80 分鐘）— 分散談判，產出「條文句子」</h3>
+      <ul>
+        <li>四個平行委員會中，各國的部會代表在自己教室的防區進行「有主持磋商」。</li>
+        <li>此時不需急著寫整本決議文，目標是：<strong>在自己負責的議題上，寫出對本國有利的「單條執行條文 (Operative Clause)」</strong>，並在該委員會中尋找同意此條文的盟友。</li>
+        <li><em>例如：台灣代表在第三委員會寫出：「要求大會建立晶片互助網，禁止單邊科技禁運；」並獲得日本、澳洲代表的口頭贊同。</em></li>
+      </ul>
+    </div>
+    <div class="card accent-2">
+      <h3>2️⃣ 第一天（後半走廊外交）— 陣營打包，產出「綜合決議草案」</h3>
+      <ul>
+        <li>大會暫停，進入自由走動的「走廊外交」。各組成員必須<strong>重新集結（代表團合體）</strong>。</li>
+        <li>理念相近的國家會在此時變成「<strong>外交陣營 (Blocs)</strong>」（例：美日澳陣營、中俄陣營、夾縫小國受害者聯盟）。</li>
+        <li>每個陣營會開啟共同 Word 檔案，將他們在四個委員會各自談好的有利條文<strong>拼裝、打包在一起</strong>，形成一本涵蓋四大議題的《綜合決議草案 (Draft Resolution)》。</li>
+      </ul>
+    </div>
+    <div class="card accent-3">
+      <h3>3️⃣ 跨越門檻 — 符合「1 起草 + 2 連署」限制</h3>
+      <ul>
+        <li>拼裝完成後，該陣營必須推派 <strong>1–2 個</strong>起草國 (Sponsors)，並拉攏至少 <strong>2 個</strong>連署國 (Signatories)。</li>
+        <li>因門檻已降至 3 國，全場 9 國最多可同時產出 3 份針鋒相對的綜合草案（例：美日主導的 A 案、中俄主導的 B 案、小國聯盟的 C 案）。</li>
+        <li><strong>計分結算：</strong>只要此時成功連署並在第一天放學前提交給秘書長，起草國直接拿滿 20 分、連署國拿 18 分。</li>
+      </ul>
+    </div>
+    <div class="card accent-4">
+      <h3>4️⃣ 第二天 — 全會投影，秘書長主持「條文整併與對決」</h3>
+      <ul>
+        <li>第二天開始時，螢幕上會投影出 2–3 份競爭性 (competing) 的綜合草案。</li>
+        <li>學生秘書長在老師協助下，主持全會進行「逐條對比」：若 A、B 案在海峽通行權上有妥協空間，秘書長可當場修改大螢幕文件進行「文字整併」。</li>
+        <li>若兩派僵持不下，則在最後階段進行殘酷的「多數決投票」，勝出者即晉升為最終的國際法。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 評分 ============ -->
+<section>
+  <h2>拾、終整版計分規則（總分 100%）</h2>
+  <p style="color:var(--ink-soft);margin-top:-6px">採「<strong>過程與結果兼顧</strong>」之量化指標，計算清晰透明。</p>
+
+  <h3 style="color:var(--c1);margin-top:18px">一、團體整體表現（占總分 50%）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:24%">配分細項</th><th style="width:10%">配分</th><th>客觀評分依據與量化標準</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. 國家立場備忘錄</td>
+        <td><strong>15%</strong><div class="score-bar"><span style="width:30%"></span></div></td>
+        <td>會前繳交（每組 1–2 頁）。評估是否精準扣緊第六回合戰後本國國力、地緣現況，談判優先順序與戰略邏輯合理。</td>
+      </tr>
+      <tr>
+        <td>2. 外交與草案貢獻</td>
+        <td><strong>20%</strong><div class="score-bar"><span style="width:40%"></span></div></td>
+        <td>
+          <strong>【過程 efforts 分，與表決結果脫鉤】</strong>基於兩天的草案提交結果計分：<br>
+          • 擔任起草國 (Sponsor)：<strong>20 分滿分</strong><br>
+          • 擔任連署國 (Signatory)：<strong>18 分</strong><br>
+          • 僅參與場下討論、未參與簽稿者：<strong>10–15 分</strong>
+        </td>
+      </tr>
+      <tr>
+        <td>3. 表決成果與遵約博弈</td>
+        <td><strong>15%</strong><div class="score-bar"><span style="width:30%"></span></div></td>
+        <td>
+          <strong>【結果與政治現實戰略分】</strong><br>
+          • <strong>利益捍衛成功（15 分）：</strong>成功投票通過對本國版圖、特權有利之條約，或成功封鎖阻擋敵對陣營之惡法。<br>
+          • <strong>遵約博弈智慧（15 分）：</strong>若因席次劣勢導致不利條文被大會多數強行通過（如大國佔領地被判定非法），該受損國只要能在最後宣告階段，發表具備高度地緣邏輯、有理據的<strong>「遵約或毀約聲明與戰略辯護」</strong>，同樣可獲滿分。<br>
+          • 僅純投票、無任何攻防與戰略防禦者：<strong>5–10 分</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:var(--c2);margin-top:22px">二、個人會議表現（占總分 50%）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:24%">配分細項</th><th style="width:10%">配分</th><th>客觀評分依據與量化標準</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. 個人議題分析備忘錄</td>
+        <td><strong>20%</strong><div class="score-bar"><span style="width:40%;background:linear-gradient(90deg,#0e7f6c,#4ab19c)"></span></div></td>
+        <td>會前繳交（每人 1 頁）。評估對所屬委員會討論議題的切身重要性分析、具體草擬條文方案、以及務實的妥協籌碼設計。</td>
+      </tr>
+      <tr>
+        <td>2. 委員會磋商與發言表現</td>
+        <td><strong>30%</strong><div class="score-bar"><span style="width:60%;background:linear-gradient(90deg,#0e7f6c,#4ab19c)"></span></div></td>
+        <td>
+          <strong>【高度量化客觀指標】</strong>在分組委員會「有主持磋商」階段，由秘書長與老師共同登記：<br>
+          • <strong>每爭取到主席點名並進行有效發言 1 次 ＝ 5 分。</strong><br>
+          • <strong>個人發言滿 5 次即可直接獲得 30 分滿分。</strong><br>
+          • 發言質量極優、能主導委員會條文風向者，給予<strong>額外加分獎勵</strong>。
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn" style="margin-top:14px">
+    <strong>關鍵戰略提示：</strong>
+    <ul style="margin-top:6px">
+      <li>個人 30% 的磋商分採「<strong>有效發言次數 × 5 分</strong>」計算 — 上限 30 分。<strong>積極舉牌</strong>是拿滿分最直接的方式。</li>
+      <li>團體 20% 的草案貢獻分<span class="hi">與最終表決勝負脫鉤</span> — 只要成功成案（1 起草 + 2 連署），分數即入袋。</li>
+      <li>若不幸席次劣勢被多數壓制，<strong>仍可透過「遵約／毀約聲明」的戰略辯護</strong>，拿到結果分滿分。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  本文件為「國際會議談判模擬說明」與「議事手冊與活動指南」之整併摘要 · 內容以兩份官方 PDF 為準
+</footer>
+
+</main>
+</body>
+</html>

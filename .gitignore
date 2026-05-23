@@ -1,0 +1,11 @@
+# Ignore everything
+*
+
+# Un-ignore all directories so we can track files inside them
+!*/
+
+# Un-ignore all HTML files
+!*.html
+
+# Un-ignore the .gitignore file itself so it gets tracked
+!.gitignore

@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>國際關係 講義總整理 — Chiou NYCU IR 2026 SP</title>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --line: #e5e7eb;
+    --accent: #1e3a8a;
+    --accent-soft: #dbeafe;
+    --red: #b91c1c;
+    --green: #047857;
+    --orange: #b45309;
+    --purple: #6d28d9;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    font-size: 16.5px;
+  }
+  header.top {
+    background: linear-gradient(120deg, #0c1a3a, #1e3a8a 60%, #3b82f6);
+    color: #fff;
+    padding: 48px 24px 56px;
+    text-align: center;
+  }
+  header.top h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+  header.top p {
+    margin: 4px 0;
+    opacity: .85;
+    font-size: 15px;
+  }
+  nav.toc {
+    max-width: 980px;
+    margin: -28px auto 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 28px;
+    box-shadow: 0 6px 18px rgba(15,23,42,.06);
+  }
+  nav.toc h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+  }
+  section.chapter {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 36px 36px 28px;
+    margin: 26px 0;
+    box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  section.chapter > h2 {
+    font-size: 24px;
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  section.chapter .subtitle {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 22px;
+  }
+  h3 {
+    color: #0f172a;
+    font-size: 19px;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 6px;
+    margin: 28px 0 12px;
+  }
+  h4 {
+    color: var(--accent);
+    margin: 18px 0 8px;
+    font-size: 16.5px;
+  }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  blockquote {
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+    margin: 14px 0;
+    padding: 10px 16px;
+    color: #334155;
+    font-style: italic;
+    border-radius: 0 6px 6px 0;
+  }
+  .term { color: var(--accent); font-weight: 600; }
+  .en   { color: var(--muted); font-size: 14.5px; }
+  .hl-red    { background: #fee2e2; padding: 0 4px; border-radius: 3px; }
+  .hl-yellow { background: #fef3c7; padding: 0 4px; border-radius: 3px; }
+  .hl-green  { background: #d1fae5; padding: 0 4px; border-radius: 3px; }
+  .hl-blue   { background: #dbeafe; padding: 0 4px; border-radius: 3px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .card.red    { background: #fff1f2; border-color: #fecaca; }
+  .card.green  { background: #ecfdf5; border-color: #bbf7d0; }
+  .card.blue   { background: #eff6ff; border-color: #bfdbfe; }
+  .card.orange { background: #fff7ed; border-color: #fed7aa; }
+  .card.purple { background: #f5f3ff; border-color: #ddd6fe; }
+  .card h5 { margin: 0 0 6px; font-size: 15.5px; color: #0f172a; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 14px 0;
+    font-size: 15px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tag.gray { background: #f1f5f9; color: #475569; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    padding: 30px 20px 50px;
+  }
+  @media (max-width: 720px) {
+    section.chapter { padding: 24px 18px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    header.top h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>國際關係（International Relations）講義總整理</h1>
+  <p>邱奕宏 副教授 ・ 國立陽明交通大學 2026 春季</p>
+  <p>本檔依 ref/ 內 8 份講義（共 128 頁）整理而成，逐章中性摘要，不做延伸評論。</p>
+</header>
+
+<nav class="toc">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#c1">第一講｜為什麼我們要懂國際關係？</a></li>
+    <li><a href="#c2">第二講｜永恆的權力鬥爭：現實主義與新現實主義</a></li>
+    <li><a href="#c3">第三講｜永久和平的追求：自由主義</a></li>
+    <li><a href="#c4">第四講｜非主流的絕地大反攻：激進主義、建構主義、女性主義</a></li>
+    <li><a href="#c5">第五講｜國家間的相處之道：外交政策與外交決策分析</a></li>
+    <li><a href="#c6a">第六講（補充）｜戰爭的重要性與衝突定義</a></li>
+    <li><a href="#c6b">第六講｜兵者，國之大事：戰爭的起因與國際衝突</a></li>
+    <li><a href="#c7">第七講｜國際社會的暴力面向：軍事武力與恐怖主義</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================ 第一講 ============================ -->
+<section class="chapter" id="c1">
+  <div class="meta-strip">
+    <span class="tag">第 1 講</span>
+    <span class="tag gray">12 頁</span>
+    <span class="tag gray">導論</span>
+  </div>
+  <h2>為什麼我們要懂國際關係？</h2>
+  <p class="subtitle">講義建立全書框架：國際關係與個人的連結、認知盲點、當前秩序變動、國際關係的本質與分析層次。</p>
+
+  <h3>1.1 國際關係與「我」的關係</h3>
+  <p>講義從日常生活切入，列舉國際關係對個人的具體影響：</p>
+  <ul>
+    <li><span class="term">旅遊與移動</span>：外交部旅遊警示、簽證政策決定能否成行與安全。</li>
+    <li><span class="term">教育深造</span>：QS 世界大學排名反映國家軟實力，影響留學選擇與學術交流。</li>
+    <li><span class="term">就業與經濟</span>：台積電亞利桑那設廠、跨國企業布局，直接影響工作機會與薪資結構。</li>
+    <li><span class="term">日常消費</span>：美牛進口、能源價格、匯率波動，皆來自國際談判與角力。</li>
+  </ul>
+  <p>並將懂國際關係的理由總結為「<span class="hl-yellow">知道我是誰（To Know Who I Am）</span>」：包含我如何界定我在群體中的身分、我在群體中的身分如何被界定、此身分如何影響我。</p>
+
+  <h3>1.2 處於風暴中心：台灣的角色</h3>
+  <ul>
+    <li><span class="term">第一島鏈樞紐</span>：台灣位於美中強權競爭的最前線，地緣戰略地位無可取代。</li>
+    <li><span class="term">國際參與困境</span>：WHO、奧運（Chinese Taipei）等場域的名稱與身分爭議，凸顯主權承認的複雜性。</li>
+    <li><span class="term">高層互訪的效應</span>：如裴洛西訪台事件，提升國際能見度，同時引發區域軍事緊張。</li>
+  </ul>
+  <p>在認同政治上，講義列出三個面向：<span class="term">自我界定</span>（歷史記憶、文化價值、政治歸屬）、<span class="term">他者界定</span>（國際社會、國際法如何看待）、以及<span class="term">認同與行為</span>（台灣與民主國家結盟基於「民主價值」）。</p>
+
+  <h3>1.3 我們觀察的是實像或虛像？</h3>
+  <p>講義提醒理解國際關係時的三項認知陷阱：</p>
+  <ul>
+    <li><span class="term">選擇性認知</span>、<span class="term">既定印象</span>、<span class="term">直覺認知</span></li>
+    <li>後果：導致對現實或對方行為的錯誤判斷 → 錯誤的行動及決策 → 敵意的深化。</li>
+  </ul>
+
+  <h3>1.4 當今國際政經環境的重大變化</h3>
+  <ol>
+    <li>國際政治秩序：由後冷戰美國領導下的<span class="term">自由國際秩序（liberal international order）</span>轉變為以美中競爭為主軸的<span class="hl-red">「大國競爭」</span>時期。</li>
+    <li>國際經濟秩序：由<span class="term">經濟全球化時期</span>轉為強調供應鏈安全與韌性的<span class="hl-red">去全球化／緩全球化（deglobalization/slowbolization）</span>。</li>
+    <li>二戰以來以<span class="term">自由制度主義</span>為主的國際經濟建制瀕臨失能與崩解。</li>
+  </ol>
+
+  <div class="grid-2">
+    <div class="card blue">
+      <h5>過去：效率至上</h5>
+      <ul>
+        <li>擁抱自由貿易、比較利益</li>
+        <li>Just-in-Time（零庫存）</li>
+        <li>資本無國界</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h5>現在：安全優先</h5>
+      <ul>
+        <li>去風險化（De-risking）</li>
+        <li>供應鏈韌性（Just-in-Case）</li>
+        <li>經濟武器化（晶片禁令、技術管制）</li>
+      </ul>
+    </div>
+  </div>
+  <p>並提出兩個觀察：自由國際秩序衰退、<span class="term">修昔底德陷阱</span>（崛起強權與既有霸權的結構性矛盾）。</p>
+
+  <h3>1.5 國際關係的本質與起源</h3>
+  <ul>
+    <li>定義：<span class="term">主權國家之間及與非國家行為者的互動</span>。</li>
+    <li>起源：1648 年<span class="term">西伐利亞條約（Treaty of Westphalia）</span>結束歐洲宗教戰爭，確立以主權國家為主的國際體系。</li>
+    <li>19 世紀<span class="term">拿破崙戰爭</span>顛覆歐洲君主專制 → 1814–15 維也納會議 → 1815–1882 歐洲協調（Concert of Europe），確立國家主權原則。</li>
+  </ul>
+
+  <h4>歷次大戰時序</h4>
+  <ul>
+    <li>一戰（1914–1918）：帝國主義衝突</li>
+    <li>二戰（1939–1945）：擴張主義與納粹主義</li>
+    <li>冷戰（1950–1991）：意識形態衝突、代理戰爭（韓戰、越戰）</li>
+    <li>後冷戰（1991–2018?/2022?）：恐怖主義、宗教衝突、權力轉移（兩次波灣戰爭、阿富汗反恐戰爭、伊斯蘭國、美中對抗）</li>
+    <li>後—後冷戰／後全球化／緩全球化（2018?/2022?–迄今）：美中貿易戰、全球疫情、俄烏戰爭、以哈戰爭、印巴戰爭等</li>
+  </ul>
+
+  <h3>1.6 國際關係研究的淵源</h3>
+  <ul>
+    <li>16、17 世紀義大利各國啟動<span class="term">現代外交制度</span>，發源地為<span class="term">威尼斯（Venice）</span>。</li>
+    <li>1625 年荷蘭法學家<span class="term">格老秀斯（Hugo Grotius）</span>《戰爭與和平法》，被認為是「國際法之母」。</li>
+    <li>18 世紀法文為國際間外交事務的語言。</li>
+    <li>19 世紀以<span class="term">權力平衡（balance of power）</span>為原則，戰爭被視為達成國家利益的手段。</li>
+    <li>一戰後因戰爭規模與死傷慘烈，啟動現代國際關係研究：1920 英國皇家國際事務協會（Chatham House）、1921 美國外交事務學會、英國威爾斯大學首開國際關係課程。</li>
+    <li>愛因斯坦對國際關係難解的著名回應：「<em>That is simple my friend: because politics is more difficult than physics.</em>」</li>
+  </ul>
+
+  <h3>1.7 國際關係的構成要素</h3>
+  <p>行為者分兩類：</p>
+  <ul>
+    <li><span class="term">國家</span>（民族國家 Nation-State）：人民、土地、政府、主權；對內最高、對外平等。</li>
+    <li><span class="term">非國家行為者</span>：國際組織、非官方國際組織、跨國企業、個人。</li>
+  </ul>
+
+  <h3>1.8 重大問題、核心議題與分析層次</h3>
+  <p>三大重大問題：戰爭與和平、國際政治經濟議題、新興全球議題（氣候變遷、糧食安全、網路安全、新興疾病）。</p>
+
+  <table>
+    <tr><th>核心議題</th><th>意涵</th></tr>
+    <tr><td>主宰（Dominance）</td><td>建立一個權力階層體系；如帝國體系、朝貢體系。</td></tr>
+    <tr><td>互惠／相互／對等（Reciprocity）</td><td>獎勵貢獻者，懲罰追求私利者；如互惠互利、最惠國待遇、以牙還牙。</td></tr>
+    <tr><td>認同（Identity）</td><td>對群體的認同與作為群體成員的歸屬感；如台灣獲美日立陶宛的疫苗捐贈。</td></tr>
+  </table>
+
+  <p>分析層次依不同學者有不同切法：</p>
+  <div class="grid-2">
+    <div class="card orange"><h5>三層次</h5><ul><li>個人</li><li>國家（內部）</li><li>國際體系</li></ul></div>
+    <div class="card red"><h5>四層次</h5><ul><li>個人</li><li>國內</li><li>國家間</li><li>全球</li></ul></div>
+  </div>
+  <div class="card blue" style="margin-top:14px">
+    <h5>六層次</h5>
+    <ul>
+      <li>決策者個體（川普？習近平？金正恩？賴清德？）</li>
+      <li>決策者角色</li>
+      <li>政府結構（民主 vs. 威權、中央集權 vs. 聯邦制度）</li>
+      <li>社會環境（經濟發展差距、文明與宗教衝突）</li>
+      <li>國家與其他國際行為者（政治外交？軍事戰略？經濟競爭？）</li>
+      <li>世界體系（美國式微？中國崛起？）</li>
+    </ul>
+  </div>
+
+  <h3>1.9 結語</h3>
+  <blockquote>懂國際關係，不僅是學術追求，更是身處亂世，理解世界局勢、定位自身關鍵角色的必備生存素養。</blockquote>
+</section>
+
+
+<!-- ============================ 第二講 ============================ -->
+<section class="chapter" id="c2">
+  <div class="meta-strip">
+    <span class="tag">第 2 講</span>
+    <span class="tag gray">20 頁</span>
+    <span class="tag gray">理論</span>
+  </div>
+  <h2>永恆的權力鬥爭：現實主義與新現實主義</h2>
+  <p class="subtitle">本講從伯羅奔尼撒戰爭談起，依序講授現實主義的歷史發展、核心概念、古典與新現實主義之別，以及攻勢／守勢現實主義。</p>
+
+  <h3>2.1 理論是什麼？為何要用理論？</h3>
+  <ul>
+    <li><span class="term">理論</span>：對變項（variables）及條件間互動的一組具邏輯性的假設，用來描述、解釋及預測現象，並對如何追求特定目標做出政策建議（prescription）。</li>
+    <li><span class="term">理論的價值</span>：以簡馭繁；分析、解釋、預測及政策建議。</li>
+  </ul>
+
+  <h3>2.2 伯羅奔尼撒戰爭（Peloponnesian War）</h3>
+  <p>古代希臘發生兩次大戰：</p>
+  <ul>
+    <li><span class="term">希波戰爭</span>（公元前 500–449）：希臘各城邦結盟在斯巴達領導下擊退波斯。雅典艦隊以一敵三摧毀波斯艦隊。</li>
+    <li><span class="term">伯羅奔尼撒戰爭</span>：雅典聯盟與斯巴達聯盟的戰爭，導致希臘從繁榮轉為衰弱。</li>
+  </ul>
+  <p>戰後格局：雅典成為最強的海洋帝國，創建<span class="term">提洛同盟（Delian League）</span>；斯巴達則維持其陸權，組<span class="term">伯羅奔尼撒同盟</span>。海軍實力排名：雅典（1）> 中立國科基拉 Corcyra（2）> 科林斯 Corinth（3）。</p>
+
+  <h4>第一次戰爭</h4>
+  <p>西元前 461–445 年，雅典勢力擴張；雅典與斯巴達因小城墨伽拉（Megara）事件爆發戰爭，後於西元前 446 雙方簽訂和約，維持 30 年和平。</p>
+
+  <h4>第二次戰爭</h4>
+  <ul>
+    <li>西元前 431–404 年，希臘半島邊緣的較小城邦 Epidamnus 內戰引爆。</li>
+    <li>中立的克基拉求助雅典而獲允；激怒克基拉的盟友斯巴達。</li>
+    <li>雅典第一公民<span class="term">伯里克里（Pericles）</span>提出妥協方案：派小型象徵性艦隊前往克基拉，並指示不要參與戰爭，以嚇阻科林斯。</li>
+    <li>但科林斯認為雅典此舉是挑釁，發動攻擊，雙方陷入戰爭。</li>
+    <li>戰爭持續至 404 年雅典被迫求和，斯巴達拆除其防禦城牆。雅典自此衰敗。</li>
+  </ul>
+
+  <h4>伯羅奔尼撒戰爭的意義</h4>
+  <ul>
+    <li>西方思考國際關係的重要歷史作品，是西方研究國關的起點。</li>
+    <li>西方現實主義思想的根源。</li>
+    <li>許多政治家以此史實稽古喻今，作為借鏡與指引。</li>
+    <li>艾利森（Allison）以此提出<span class="term">修昔底德陷阱（Thucydides Trap）</span>：雅典勢力的增長引起斯巴達的恐懼，使戰爭無可避免。</li>
+    <li><span class="hl-yellow">但講義指出：</span>事實上戰爭並非單因斯巴達害怕雅典擴張，而是一連串的誤判與政策失誤。因此「最好將此概念視為理論的闡釋，而非事實的陳述」。</li>
+  </ul>
+
+  <h3>2.3 現實主義的意涵</h3>
+  <ul>
+    <li>建基在<span class="term">權力（power）</span>角度來思考國際關係及國家間互動。</li>
+    <li>注重現實、講求實際可行的政治理論，排斥道德教條，認為以冷靜思考及精明算計來思考國家利益。</li>
+    <li>假設：人性是自利（self-interest）與貪婪、國際社會是無秩序狀態、國家優先考慮自己的安全與生存。</li>
+    <li>意味<span class="term">現實政治（Realpolitik）</span>或<span class="term">權力政治（Power Politics）</span>：States exercise power toward one another.</li>
+  </ul>
+
+  <h3>2.4 現實主義的歷史發展（思想史脈絡）</h3>
+
+  <h4>修昔底德（Thucydides）《伯羅奔尼撒戰爭》</h4>
+  <p>米洛斯人的對話（Melian Dialogue）：</p>
+  <blockquote>"The standard of justice depends on the equality of power to compel… The strong do what they have the power to do and the weak accept what they have to accept."</blockquote>
+
+  <h4>東方傳統</h4>
+  <ul>
+    <li><span class="term">孫子兵法</span>：「兵者，國之大事，死生之地，存亡之道」；「兵者，詭道也」。</li>
+    <li><span class="term">韓非子</span>：「國小則事大國，兵弱則畏強兵」。</li>
+    <li><span class="term">戰國策</span>：「夫以弱攻強……此危亡之術也」。</li>
+  </ul>
+
+  <h4>馬基維利（Niccolò Machiavelli, 1469–1527）《君王論》</h4>
+  <ul>
+    <li>君王必須像狐狸般狡詰、像獅子般凶猛。</li>
+    <li>「最好是能被恐懼，也能被愛戴。但若兩者不能並得，那最好是被恐懼甚過被愛戴」。</li>
+    <li>鼓吹利用同盟與攻勢及守勢的策略來保衛國家。</li>
+    <li>鄙視道德的重要性，強調靈活使用外交手段。</li>
+  </ul>
+
+  <h4>霍布斯（Thomas Hobbes）《巨靈（Leviathan）》</h4>
+  <p>自然狀態下「所有人對所有人的戰爭」，人生在這種狀態下「孤獨、貧困、污穢、野蠻又短暫」。國際無秩序狀態的規範即是「以武器對準、以目光敵視著彼此」。</p>
+
+  <h4>歷史上現實主義思考的特徵</h4>
+  <ul>
+    <li>多來自身處戰爭頻仍環境的歷史思考與反省。</li>
+    <li>強調國家生存是最重要要務。</li>
+    <li>對人性與國家抱持悲觀看法。</li>
+    <li>強調實際的權力來維持國家生存。</li>
+    <li>爭奪權力不擇手段。</li>
+  </ul>
+
+  <h3>2.5 現實主義的當代發展</h3>
+  <ul>
+    <li><span class="term">卡爾（E.H. Carr）</span>《二十年的危機 1919–1939》：反對理想主義鼓吹道德，主張國際關係應著重於實然面（what it is）而非應然面（what it ought to be）；「現實主義（realism）」一詞的創造者。</li>
+    <li><span class="term">摩根索（Hans Morgenthau）</span>《國家間的政治》：國際政治是由客觀、普遍的法則所掌控，這法則基於<span class="term">權力所界定的國家利益</span>；International politics is a struggle for power。</li>
+    <li><span class="term">肯楠（George F. Kennan, 1904–2005）</span>：美國圍堵政策的創始人，被譽為「美國最後的智者」。1946 年〈長電報〉、1947 年〈蘇聯行為的起源〉，力促美國圍堵戰略。他認為北約 1990 年代後的東擴是項錯誤，被部分學者認為是引發 2014 俄國兼併克里米亞及 2022 俄烏戰爭的原因之一。</li>
+    <li>2021 年 1 月美國大西洋協會發布匿名「<span class="term">更長的電報（The Longer Telegram）</span>」，指中國的崛起堪比蘇聯規模。圍堵不切實際，美國大戰略不應是推翻中共，而是說服中國菁英接受在美國領導下的自由世界秩序中的次強地位。</li>
+  </ul>
+
+  <h3>2.6 現實主義的核心概念</h3>
+
+  <h4>權力（Power）</h4>
+  <ul>
+    <li>影響他人的能力或潛力。A 趨使 B 去做 B 原本不會做的事的能力（但有套套邏輯的危險）。</li>
+    <li>權力是一種<span class="term">能力（capability）</span>：有形能力（國家大小、收入、軍事武力、GDP）；無形能力／<span class="term">軟實力</span>（領導能力、民族主義、宗教、意識形態）。</li>
+    <li>權力具有<span class="term">互換性（fungible）</span>：可轉換成其他權力。</li>
+    <li>結構現實主義者認為與敵對國家權力比較的<span class="term">相對消長</span>，較自身權力消長更為重要。</li>
+  </ul>
+
+  <h4>軟實力（Soft Power）</h4>
+  <ul>
+    <li>由哈佛大學<span class="term">奈伊（Nye）</span>所創；意指一國對他國的吸引力或說服。</li>
+    <li>軟實力大體來自一國的<span class="term">價值（Value）</span>。</li>
+    <li>來源：文化、政治價值、外交政策。</li>
+    <li>名言：<em>「如果我可以讓你去做我想做的事，那我就不需要強迫你去做你不想做的事。」</em></li>
+  </ul>
+
+  <h4>國家為主要行為者</h4>
+  <p>現實主義認為國家是具備<span class="term">單一與理性的（unitary and rational）</span>行為者。「單一」指國家有足夠的自主性；「理性」指追求國家利益是可依其偏好並計算成本效益。</p>
+
+  <h4>安全困境（Security Dilemma）</h4>
+  <p>一國為達到增進自身安全的目的而強化軍事武力，致使其他國家安全受到威脅而增加其軍備，此結果反而致使其更不安全。結果是<span class="term">軍備競賽</span>。</p>
+
+  <h4>權力平衡（Balance of Power）</h4>
+  <p>至少四種涵義：</p>
+  <ol>
+    <li>特定時期內國際體系的權力分布（如同 19 世紀初維也納會議後的歐洲）。</li>
+    <li>政策目標：與他國結盟來防止某一國成為主導國家。帕瑪斯頓（Palmerston）名言：「英國沒有永久的敵人或朋友，只有永恆的利益。」</li>
+    <li>理論：國家將採取行動防止任何一國取得權力優勢，採取<span class="term">抗衡政策（balancing）</span>。</li>
+    <li>歷史上多極體系的時期（18 世紀歐洲與 19 世紀後期歐洲）。</li>
+  </ol>
+
+  <h4>權力分布（Distribution of Power）</h4>
+  <ul>
+    <li><span class="term">單極體系</span>：一國享有權力主導地位（霸權國家）。</li>
+    <li><span class="term">兩極體系</span>：兩個實力相當的國家在各自範圍內擁有主導權；如冷戰時期美蘇。</li>
+    <li><span class="term">多極體系</span>：三個或三個以上的國家擁有很大權力，也可能存在五到六個強國（如 18、19 世紀的歐洲）。</li>
+  </ul>
+
+  <h3>2.7 古典與新現實主義</h3>
+
+  <h4>傳統／古典現實主義</h4>
+  <ul>
+    <li>個體自私且渴望權力；國家追求國家利益（由權力所界定）。</li>
+    <li>國際體系由主權國家所構成，特徵是<span class="term">無秩序（anarchic）</span>。</li>
+    <li>國家為求生存，國家間彼此爭奪權力。</li>
+    <li>外交政策與國內事務互不相關。</li>
+    <li>國際關係應探討實然面，而非應然面。</li>
+  </ul>
+
+  <h4>新現實主義／結構現實主義（Neorealism / Structural Realism）</h4>
+  <ul>
+    <li><span class="term">華茲（Kenneth N. Waltz）</span>是新現實主義的開創者，著作《The Man, the State, and War》，以個人、國家及體系三層次探討戰爭發生的原因。</li>
+    <li>主要觀點：利用<span class="term">國際結構與國際體系</span>來描述、解釋及預測國家的行為。</li>
+    <li>主要假設：
+      <ul>
+        <li>國際體系是無秩序狀態（state of anarchy）。</li>
+        <li>主權國家是國際體系的主要行為者，藉由<span class="term">自助（self-help）</span>來尋求生存與發展。</li>
+        <li>每個國家行為者有不同的能力，國際體系是透過國家間能力的不同分布來界定。</li>
+        <li>國際體系的結構影響國家的行為。</li>
+        <li>國際體系的轉變源自國家間權力分布的變化。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.8 攻勢與守勢現實主義</h3>
+  <p>芝加哥大學<span class="term">米爾斯海默（John Mearsheimer）</span>為攻勢現實主義的開創者。他將新現實主義稱為<span class="term">守勢現實主義（defensive realism）</span>。</p>
+  <blockquote>"In the anarchic world of international politics, it is better to be Godzilla than Bambi."</blockquote>
+
+  <div class="grid-2">
+    <div class="card blue">
+      <h5>守勢現實主義</h5>
+      <p>無政府狀態 → 自助 → 維護國家生存 → 安全極大化 → 重視權力 → 對潛在敵國意圖懷疑 → 避免產生有利他方之權力差距（相對收益）→ 加入弱勢以制衡強勢 → 權力平衡 → 永無止盡的相互防備</p>
+    </div>
+    <div class="card red">
+      <h5>攻勢現實主義</h5>
+      <p>無政府狀態 → 自助 → 維護國家生存 → 重視安全 → 對他國（含友國）意圖懷疑 → 建立有利己方之權力差距極大化（相對收益）→ 權力極大化 → 加入強勢 → 追求霸權 → 永無止盡的相互競爭</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================ 第三講 ============================ -->
+<section class="chapter" id="c3">
+  <div class="meta-strip">
+    <span class="tag">第 3 講</span>
+    <span class="tag gray">21 頁</span>
+    <span class="tag gray">理論</span>
+  </div>
+  <h2>永久和平的追求：自由主義</h2>
+  <p class="subtitle">由自由主義的歷史發展談起，介紹理想主義、新自由主義／自由制度主義、民主和平論、商業和平論、集體安全與國際建制。</p>
+
+  <h3>3.1 何謂自由主義？</h3>
+  <ul>
+    <li>主張人類是<span class="term">理性</span>、<span class="term">自利</span>並基於個人偏好極大化其利益。</li>
+    <li>政府應儘力減少干預個人。</li>
+    <li>國家可基於國際法與制度建立穩定的國際社會，此也符合各個國家的利益。</li>
+  </ul>
+  <p>在國際關係脈絡下，自由主義者聚焦於<span class="term">互惠（reciprocity）</span>與<span class="term">認同（identity）</span>，認為國際關係受國際組織、認同的國際規範、公眾意見改變等因素影響。</p>
+
+  <h3>3.2 康德（Immanuel Kant, 1724–1804）《永久和平論》三大要件</h3>
+  <ol>
+    <li><span class="term">每個國家的國內憲法應是共和國</span>（國內因素）：政府結構應為民主政府，<span class="hl-yellow">民主國家不打民主國家</span>。</li>
+    <li><span class="term">國際法應建立在自由國家聯盟之上</span>（外部因素）：愛好和平的國家應組織聯盟促進合作與法治（實例：國聯與聯合國）。</li>
+    <li><span class="term">世界公民的法律應限於普遍友愛的條件內</span>：促進人民間的交流；貿易促和平。</li>
+  </ol>
+
+  <h3>3.3 福山《歷史之終結與最後一人》（1988）</h3>
+  <p>美籍日裔學者，史丹佛研究員。指出人類歷史經過漫長奮鬥與各種制度試驗，共產主義已失敗，最後終於由<span class="term">自由民主政治體制與資本主義經濟制度</span>取得最後勝利。</p>
+  <ul>
+    <li>自由民主國家越多，世界越和平，因為民主國家會構成<span class="term">和平區域（zone of peace）</span>而不會出現戰爭。</li>
+    <li>但非自由民主國家所構成的混亂區域（zone of turmoil）則會持續戰亂。</li>
+    <li>此為後冷戰時期國際社會相對和平發展的重要解釋。</li>
+  </ul>
+
+  <h3>3.4 自由主義促進國際和平的三大支柱</h3>
+  <div class="grid-2">
+    <div class="card blue"><h5>① 民主國家</h5><p>民主和平論</p></div>
+    <div class="card green"><h5>② 經濟互賴</h5><p>商業／貿易和平論</p></div>
+  </div>
+  <div class="card purple" style="margin-top:14px"><h5>③ 國際組織</h5><p>自由制度主義</p></div>
+
+  <h3>3.5 自由制度主義（Liberal Institutionalism）</h3>
+  <ul>
+    <li>承認國際社會是無秩序狀態（接受現實主義部分觀點），但強調國家間<span class="hl-yellow">相互依賴</span>。</li>
+    <li>認為<span class="term">國際建制（International regimes）</span>促進國際合作。</li>
+    <li>強調國家重視<span class="term">絕對利得（Absolute Gain）</span>甚於<span class="term">相對利得（Relative Gain）</span>，此有利於國際建制的建立與運行。</li>
+    <li>國家有能力依偏好決定其優先目標，重視經濟與國際合作的跨國議題甚於軍事與安全議題。</li>
+  </ul>
+
+  <h3>3.6 理想主義（Idealism）</h3>
+  <ul>
+    <li>起因：鑒於一戰導致兩千萬人喪生的教訓。</li>
+    <li>威爾遜希望一戰是<span class="term">「結束所有戰爭的戰爭」（the war to end all wars）</span>。</li>
+    <li>要旨：設立國際組織、落實法治原則、運用國際法原則及國際條約、運用集體制裁懲罰侵略國家、確保世界和平。</li>
+  </ul>
+
+  <h4>理想主義特點</h4>
+  <ul>
+    <li>設立國際組織維持國際秩序（如一戰後的國際聯盟）。</li>
+    <li>利用<span class="term">集體安全（collective security）</span>確保弱小國家不至遭受侵略。</li>
+    <li>利用國際法及國際條約來約束國家行為。</li>
+    <li>強調國際道德、公眾輿論。</li>
+    <li>呼籲<span class="term">廢除秘密外交</span>並強調外交決策的透明化。</li>
+  </ul>
+
+  <h4>三派途徑</h4>
+  <ul>
+    <li>第一派：創建全球機構運用集體安全（國聯、聯合國、北約）。</li>
+    <li>第二派：用法律程序來判決爭端 → 創建國際法院（PCIJ、ICJ 1945、ICC 2002）。</li>
+    <li>第三派：用裁減軍事武力來減少國際爭端（1921–1922 華盛頓五國海軍會議、1932 日內瓦裁軍會議）。</li>
+  </ul>
+
+  <h4>理想主義在 20 世紀初的實踐</h4>
+  <p>1928 年 Kellogg-Briand 巴黎非戰公約：法國外長白里安與美國國務卿凱洛格倡議，反對以戰爭解決國際間糾紛、彼此間爭端只能依循和平方式來解決。幾乎所有國家都加入，但<span class="hl-yellow">只有道德約束力，沒有實際制裁力量</span>，是理想主義的高峰。</p>
+
+  <h4>理想主義代表 — 威爾遜（Woodrow Wilson）</h4>
+  <ul>
+    <li>美國第 28 屆總統（1913–1921）、Princeton 大學校長（1902–1910）、紐澤西州州長（1911–1913）。</li>
+    <li>原採中立的不干預政策，但因德國的無限制潛水艇戰爭迫使美國參戰。</li>
+    <li>1914 年建立聯邦準備理事會（Federal Reserve）。</li>
+    <li>1918 年發表<span class="term">十四點宣言</span>，致力於以道德原則重建歐洲和平。</li>
+    <li>因創建國際聯盟功績，1919 年獲諾貝爾和平獎。</li>
+  </ul>
+
+  <h3>3.7 新自由主義／自由制度主義（Neoliberalism）</h3>
+  <ul>
+    <li>1970 年代後國際間新的現象興起，<span class="term">國家間相互依賴（interdependence）</span>越趨普遍。</li>
+    <li>學者<span class="term">奈伊（Nye）</span>與<span class="term">柯漢（Keohane）</span>的<span class="term">複雜相互依賴（complex interdependence）</span>為新自由主義興起的代表。</li>
+    <li>與傳統自由主義不同處：承認現實主義部分假設（國家是單一行為者），但認為現實情況不如現實主義所想悲觀，<span class="hl-yellow">國家仍有合作的存在</span>。</li>
+  </ul>
+
+  <h4>互惠（Reciprocity）— 核心原則</h4>
+  <p>國際制度基於國家以平等成員身分所作出的互惠之貢獻與讓步運作；實例 WTO、ASEAN（共識決 consensus）。</p>
+
+  <h4>國家間合作的原理</h4>
+  <ul>
+    <li>合作符合國家利益。</li>
+    <li>國際制度提供：資訊、降低交易成本、使國家承諾更可信、建立合作焦點、促進互惠運作。</li>
+    <li>有利於提升互信、預期、合意的規則。</li>
+  </ul>
+
+  <h3>3.8 民主和平論（Democratic Peace）</h3>
+  <ul>
+    <li>威爾遜：民主政府將讓戰爭變得較不可能。</li>
+    <li>主張：<span class="hl-yellow">民主國家間互相未曾發生戰爭</span>。</li>
+    <li>但比起威權國家，民主國家並未更為愛好和平或較少發動戰爭（過去 200 年法、俄、英是最具戰爭傾向的國家）。</li>
+  </ul>
+
+  <h4>為什麼民主國家彼此未曾發生戰爭？</h4>
+  <ul>
+    <li><span class="term">制度性限制（Institutional constraints）</span>：受權力制衡與人民選票範制。</li>
+    <li><span class="term">商業利益（Commercial interests）</span>：貿易互賴使代價高昂。</li>
+    <li><span class="term">規範性限制（Normative bindings）</span>：分享共同的民主原則、法治、尊重人權。</li>
+    <li><span class="term">認同的親近感（Perceived identity）</span>：不將另一民主國家人民視為敵人。</li>
+  </ul>
+  <p>但<span class="term">民主轉型（Transition to Democracy）</span>的國家較穩定民主國家較容易發動戰爭。</p>
+
+  <h3>3.9 商業／貿易和平論（Commercial Peace）</h3>
+  <ul>
+    <li>由於國家間高度經濟互賴，發動戰爭成本與代價過高，導致國家避免使用武力。</li>
+    <li>孟德斯鳩：「商業活動的自然效果就是和平…貿易促進和平。」</li>
+    <li>但實證研究顯示，高度貿易相互依賴的國家不見得總是能阻止戰爭爆發；例如一戰前儘管英、法、德等國經濟上高度互賴，但仍爆發戰爭。</li>
+  </ul>
+
+  <h3>3.10 集體安全（Collective Security）</h3>
+  <p>定義：由國際體系內大部分主要國家組成的一個廣泛的聯盟，以集體力量反對任何國家的侵略行為。康德的「自由國家聯盟」（A Federation of Free States）想法的延伸。</p>
+
+  <h4>集體安全與其運作</h4>
+  <ul>
+    <li>兩項要件：成員必須信守對團體的承諾；成員須同意構成侵略的要件。</li>
+    <li><span class="term">國際聯盟的失敗</span>：美國未加入；對 1930 年代日本入侵滿州與義大利侵略衣索比亞未採取有效作為。</li>
+    <li>聯合國運行集體安全的成功案例：韓戰（蘇聯缺席投票）、1991 年第一次波灣戰爭。</li>
+    <li>聯合國安理會未能就否對伊拉克出兵（第二次波灣戰爭）達成協議。</li>
+    <li>2022 俄烏戰爭，安理會因俄國具有否決權無法做成決議。</li>
+  </ul>
+
+  <h4>北約東擴（NATO）</h4>
+  <p>1949 年成立，為避免蘇聯攻擊西德。是防守式同盟組織（第五條）。最早 12 國（西歐 + 美加 + 葡、挪、丹、冰），冷戰後開始東擴，2024 年瑞典加入後成為第 32 國。</p>
+  <p><span class="term">NATO Article 5</span>：對歐洲或北美一個或多個成員國的武裝攻擊，應視為對全體的攻擊（集體自衛權）。</p>
+
+  <h3>3.11 國際建制（International Regimes）</h3>
+  <ul>
+    <li>又譯國際典則、國際制度。</li>
+    <li>定義：在特定議題領域中，一套符合在成員預期匯合下的原則（principles）、規則（rules）、規範（norms）及決策制定程序（decision-making procedures）。</li>
+    <li>重要性：增加透明度（transparency）、協助解決公共財（collective goods）問題、降低欺騙與搭便車行為（free-riding）。</li>
+    <li>其他遵循誘因：合法性（Legal liability）、降低交易成本、提供資訊、監控與懲罰搭便車國家。</li>
+  </ul>
+
+  <h4>國際建制的更迭</h4>
+  <p>國際建制可能隨時間而改變，<span class="hl-yellow">即使在霸權衰退後，國際建制仍可能持續運作</span>（如美國國力 1970 年代開始衰退，但 IMF、World Bank 仍持續運作）。</p>
+  <p><span class="term">霸權（Hegemony）</span>：比所有其他國家國力的總和更強大；開放式經濟；提供公共財；具軍事優勢。</p>
+
+  <h3>3.12 保護民眾的國際責任 vs. 互不干涉內政</h3>
+  <div class="grid-2">
+    <div class="card blue"><h5>保護責任（R2P, RtoP）</h5><p>聯合國大會 2005 年無異議通過此原則，主張國際社群有責任協助保護那些遭受到戰爭罪行、種族清洗、大屠殺及違反人道罪行的民眾。</p></div>
+    <div class="card red"><h5>互不干涉內政原則</h5><p>以主權國家為單位的國際社會形成以來所慣行於國際間的原則，即一國的內政問題不應該受到他國的干預。</p></div>
+  </div>
+  <p>實例：2022/3/2 聯合國大會譴責俄國決議表決：141 贊成、5 反對、35 棄權；2023/2/23：141 贊成、7 反對、32 棄權。</p>
+</section>
+
+
+<!-- ============================ 第四講 ============================ -->
+<section class="chapter" id="c4">
+  <div class="meta-strip">
+    <span class="tag">第 4 講</span>
+    <span class="tag gray">14 頁</span>
+    <span class="tag gray">理論</span>
+  </div>
+  <h2>非主流的絕地大反攻：激進主義、建構主義與女性主義</h2>
+  <p class="subtitle">介紹相對於現實主義／自由主義的另外三大理論視角。</p>
+
+  <h3>4.1 激進主義（Radicalism）</h3>
+  <p>或翻成基進主義；包含<span class="term">馬克思主義</span>及其他<span class="term">社會主義</span>學派對國際社會的看法。</p>
+
+  <h4>馬克思主義</h4>
+  <ul>
+    <li>由<span class="term">馬克思（Karl Marx, 1818–1883）</span>開創，認為階級關係是影響政治與經濟最主要的因素，採<span class="term">歷史唯物論（historical materialism）</span>。</li>
+    <li>國內政治：剝削的資本家階級 vs. 被剝削的勞工階級。</li>
+    <li>「社會的歷史是階級鬥爭的歷史」。線性歷史發展觀：原始共產 → 奴隸 → 封建 → 資本主義 → 社會主義 → 共產主義。</li>
+    <li>國際政治也是階級鬥爭的產物，由<span class="hl-yellow">富國壓迫窮國</span>的不平等關係。</li>
+  </ul>
+
+  <h4>馬克思主義推論的失敗</h4>
+  <ul>
+    <li>馬克思預測先進工業國家先發生無產階級革命；但事實上先發生革命的國家是農民居多數的工業落後國家（俄羅斯、中國），西方工業國家未發生共產革命。</li>
+    <li>馬克思認為國家是資本家的工具；但歷史顯示，德國、英國等先進工業國家在工業革命發展成熟後立法改善工人勞動條件、開辦社會福利措施以避免社會革命。</li>
+    <li>因此國家並非只是資本家的工具一味壓榨勞工。</li>
+  </ul>
+
+  <h4>列寧的帝國主義</h4>
+  <ul>
+    <li>列寧為俄國思想家、革命家及蘇聯創建人。</li>
+    <li>因歐陸先進國家社會主義革命皆失敗，且歐洲列強向外爭奪殖民地的鬥爭日趨尖銳。</li>
+    <li>列寧因此認為資本主義發展到<span class="term">帝國主義</span>將導致其自身的滅亡 → 社會主義革命得以誕生。</li>
+    <li>當歐洲列強將全球殖民地瓜分始盡，若一國欲再擴張則與其他強國發生衝突 → 大規模的歐洲列強戰爭。</li>
+    <li><span class="hl-yellow">但第一次世界大戰雖可視為列寧口中歐洲列強間爆發的帝國主義戰爭，戰爭結果只有俄羅斯帝國崩潰而爆發共產主義無產階級革命。</span></li>
+  </ul>
+
+  <h4>南北關係、依賴理論及社會主義革命</h4>
+  <ul>
+    <li><span class="term">南北關係</span>：北方多屬富國的資本主義國家透過不公平的經濟交換剝削及支配南方多屬前殖民地的發展中國家。</li>
+    <li><span class="term">依賴理論</span>：全球政經結構使得北方的資本主義核心國家得以透過不平等交換奴役發展中國家；第三世界國家應透過加速工業化等手段謀取經濟自主獨立（自給自足）。</li>
+    <li><span class="term">社會主義革命</span>：1917 俄國共產革命、1949 中國共產黨取得政權、1959 古巴社會主義革命、1975 北越統一越南。</li>
+  </ul>
+
+  <h3>4.2 建構主義（Constructivism）</h3>
+  <ul>
+    <li>主張國家是透過<span class="hl-yellow">彼此間的互動建構形塑其國家利益</span>。</li>
+    <li>強調<span class="term">規範（norms）</span>、<span class="term">認同（identity）</span>與<span class="term">社會互動</span>的重要性。</li>
+    <li>是一種研究的<span class="term">方法（approach）</span>，反對現實主義與自由主義以探索科學規律為目的的研究方式。</li>
+    <li>開創者：<span class="term">亞歷山大‧溫特（Alexander Wendt）</span> — <span class="hl-yellow">「無秩序是國家造成的（anarchy is what states make of it）」</span>。</li>
+  </ul>
+
+  <p>建構主義能解釋的現象：為何美國反對北韓及伊朗取得核子武器，而放任以色列發展核武？為何主權國家是當代國際社會普遍被認可具有正當性的政治身分？</p>
+  <ul>
+    <li>社會互動（social interaction）或社會化（socialization）形塑國家的認同、利益與行為，且會隨時間而改變。</li>
+    <li>共享的認同（shared identity）會減少敵視。</li>
+  </ul>
+
+  <h4>國際規範的改變</h4>
+  <p>不同時期國際規範（international norms）的改變會對國家在思考其國家利益與行為產生影響。例如：</p>
+  <ul>
+    <li>以往認為主權國家間不得干涉內政；現今認為若國家對內有違反人權的情事（種族滅絕、違反人權等），他國可進行干預及制裁。</li>
+    <li>1992 索馬利亞爆發內戰及種族屠殺，聯合國進行人道干預。</li>
+    <li>2019 香港制訂國安法迫害香港人權，美國等多國對港府進行制裁。</li>
+    <li>2022 俄烏戰爭爆發，聯合國大會多數國家通過對俄國的譴責決議案。</li>
+  </ul>
+
+  <h4>國際規範的推動者（Norm entrepreneurs）</h4>
+  <p>積極鼓勵推動某種特定國際規範的社會運動家。例：推動穆斯林婦女教育的馬拉拉；推動禁止地雷運動的 Jody Williams。</p>
+
+  <h3>4.3 國際社會「無秩序」假設的顛覆</h3>
+  <p>建構主義認為國際體系是<span class="hl-yellow">觀念分配</span>而不是物質力量的分配。不同文化產生三種國際體系：</p>
+  <table>
+    <tr><th></th><th>霍布斯文化</th><th>洛克文化</th><th>康德文化</th></tr>
+    <tr><td>國家角色</td><td>互為敵人</td><td>互為競爭者</td><td>互為朋友</td></tr>
+    <tr><td>對外交政策的影響</td><td>不信任，以最壞情況設定決策，視軍事為最重要</td><td>相互維持現狀、尊重主權、獲基本安全保障，重視絕對收益</td><td>不使用戰爭或威脅；互助、施行集體安全體系</td></tr>
+    <tr><td>體系運作邏輯</td><td>無止盡戰爭、自助體系、零和關係</td><td>追求安全而非追求權力，以權力平衡維持現狀</td><td>安全社群（共同體）、靠固集體安全策略</td></tr>
+    <tr><td>對應時間</td><td>早期國家體系</td><td>1648 西伐利亞後體系</td><td>二戰後西歐</td></tr>
+    <tr><td>對應實例</td><td>古代區域國家體系</td><td>近代歐洲及當代全球</td><td>北約組織</td></tr>
+    <tr><td>理論來源</td><td>現實主義</td><td>新現實主義及自由主義</td><td>建構主義</td></tr>
+  </table>
+
+  <h3>4.4 女性主義（Feminisms）</h3>
+  <ul>
+    <li>首次作為國關學界關注焦點，始於 1988 年英國倫敦政經學院的一門研討課程：<span class="term">性別與國際關係</span>。</li>
+    <li>對國際社會的反省與批判：無秩序的國際社會以維持國家安全及生存為前提，外交與軍事為關注焦點，這些領域為男性所壟斷，女性則成為男性保護的對象。</li>
+    <li>國際關係議題以全人類福祉為神聖目的之論述，但主要是以男性觀點與認知作為論述主體 → 國際關係充斥暴力宰制、權力鬥爭、軍備競賽的陽性特質與父權思想。</li>
+    <li>國際經濟關係的關注焦點為跨國企業、國際組織、區域發展等，但鮮少涉及女性在國際政經體系下所面臨的被宰制地位（血汗工廠的女工、跨國人口販賣的女性、農村婦女角色、國際女性幫傭）。</li>
+    <li><span class="term">性別盲（gender blind）</span>導致理解國際關係產生盲點；大多數西方國際關係學者為白人男性 → <span class="term">陽性特質主義（Masculinism）</span>。</li>
+  </ul>
+
+  <h4>三層面分析</h4>
+  <ul>
+    <li><span class="term">個別性別</span>：陽性與陰性特質（豪邁勇敢 vs. 溫柔細心）。</li>
+    <li><span class="term">性別象徵主義</span>：男性為客觀、理性、自主、公共；女性為主觀、感情、關係、私人。</li>
+    <li><span class="term">性別結構</span>：男性在公領域奮鬥、女性在私領域（婚姻）扮演相夫教子工作。</li>
+  </ul>
+
+  <h4>實例與貢獻</h4>
+  <ul>
+    <li>冷戰時期之美國軍人（藍波）或西部牛仔象徵之果決、堅持、不妥協；後冷戰之全球化時期，以跨國企業之西裝筆挺的執行長代表的理性與掠奪的陽性特質。</li>
+    <li>貢獻：將性別認同帶入國關學界；揭露陽性特質如何取得特權及權力；對陰性特質之貶抑（美軍長期對同性戀的貶抑 Don't Ask, Don't Tell）；揭露任何陰性特質連結之對象（少數族裔、女性化之男性、被殖民者）都可被貶抑。</li>
+  </ul>
+
+  <h4>對女性主義的反駁</h4>
+  <ul>
+    <li>國際關係是性別中立的學科。</li>
+    <li>對性別是否適合分析國際事務提出質疑（英國前首相梅伊 vs. 強生）。</li>
+    <li>女性主義的問題經常與國際關係無關。</li>
+    <li>女性主義意在顛覆現狀，被主流學界視為異端。</li>
+    <li>與主流學界重視科學與理性主義、強調客觀中立立場有差異，不被認為是具備學術價值的研究途徑。</li>
+  </ul>
+  <p>講義並列出近年來世界女性領袖：梅克爾（Germany）、蔡英文（Taiwan）、Jacinda Ardern（New Zealand）、賀錦麗（USA）、葉倫、伍茲（WTO）、拉加德（ECB）、Ursula von der Leyen 等。</p>
+</section>
+
+
+<!-- ============================ 第五講 ============================ -->
+<section class="chapter" id="c5">
+  <div class="meta-strip">
+    <span class="tag">第 5 講</span>
+    <span class="tag gray">19 頁</span>
+    <span class="tag gray">外交</span>
+  </div>
+  <h2>國家間的相處之道：外交政策與外交決策分析</h2>
+  <p class="subtitle">本講由外交的意義出發，介紹外交的源起與發展、運用與類型、外交政策的取向、決策模式以及國內因素與國家利益分類。</p>
+
+  <h3>5.1 外交的意義與目的</h3>
+  <ul>
+    <li>外交（Diplomacy）：主權國家間透過適當的代表用談判的方式來處理彼此間的關係；國家運用和平的手段，如談判協商，來影響其他國家的行為及政策。</li>
+    <li>目的：追求及維護國家的最大利益。</li>
+  </ul>
+
+  <h4>狹義的外交意涵</h4>
+  <ul>
+    <li>處理一國與建立正式外交關係的其他國家間之雙方政府關係與民間互動的事務。</li>
+    <li>外交特權與豁免：司法豁免權、人身不可侵犯權、免稅。</li>
+    <li>大使館 vs. 領事館；我國在未建交國家多設代表處。</li>
+  </ul>
+
+  <h3>5.2 外交的源起與歷史發展</h3>
+  <ul>
+    <li>當代外交起源於 15 世紀文藝復興時代的義大利（威尼斯、佛羅倫斯、米蘭、教皇國、那不勒斯）。<span class="term">威尼斯</span>最早在國外建立代表制度及常設外交機構。</li>
+    <li>1648 年<span class="term">西伐利亞條約</span>後確立歐洲各國的主權地位。</li>
+    <li>1625 年荷蘭<span class="term">格老秀斯（Grotius）</span>《戰爭與和平法》—國際法之母。</li>
+    <li>18 世紀法國勢力增長，法國外交禮儀取代義大利的；<span class="term">法文</span>成為當時外交使節、文書與條約所使用的共同語言。</li>
+    <li>1815 維也納會議後進入<span class="term">歐洲協調（Concert of Europe）</span>的外交時期。</li>
+  </ul>
+
+  <h3>5.3 外交的運用</h3>
+  <div class="grid-2">
+    <div class="card blue"><h5>正面</h5><ul><li>報酬的承諾</li><li>獎賞</li><li>尋求支持</li><li>結交盟友</li></ul></div>
+    <div class="card red"><h5>負面</h5><ul><li>抗議</li><li>威脅</li><li>懲罰</li><li>使用武力</li></ul></div>
+  </div>
+  <p>兩者之間：妥協／讓步。</p>
+
+  <p>講義列舉了具體實例：</p>
+  <ul>
+    <li>負面（抗議）：歐巴馬譴責 IS 殘殺日本人質。</li>
+    <li>負面（威脅）：普丁以核子戰爭威脅丹麥（俄羅斯駐丹麥大使的發言）。</li>
+    <li>負面（移除／懲罰）：西方領袖以制裁孤立俄國。</li>
+    <li>正面（調整政策）：歐巴馬與卡斯楚感謝教皇方濟各幫助突破美古關係。</li>
+    <li>正面（獎賞）：我國與甘比亞的外交關係。</li>
+    <li>正面（多邊合法性）：美國前國務卿鮑爾在聯合國作證稱伊拉克有大規模毀滅武器（事後證明是子虛烏有）。</li>
+    <li>兩者之間（談判協商）：2018 川普與金正恩於新加坡首次高峰會。</li>
+  </ul>
+
+  <h3>5.4 外交的取向與類型</h3>
+  <ul>
+    <li>外交之目的在盡量運用非武力方法極大化國家利益：積極尋求其他國家的支持／消極尋求其他國家的諒解。</li>
+    <li>外交大多是務實取向，但也有道德取向。</li>
+  </ul>
+  <h4>外交的類型</h4>
+  <ul>
+    <li><span class="term">人民外交</span>（people diplomacy）：艾森豪提出，希望各國人民在沒有政府干預下發展友好和平的互動。</li>
+    <li><span class="term">金錢外交</span>（money diplomacy）：經由金錢或經濟援助以達到外交目的。</li>
+    <li><span class="term">秘密外交</span>（secret diplomacy）：經由秘密談判達成協議的過程，不公開給民眾知道。</li>
+    <li><span class="term">脅迫外交</span>（coercive diplomacy）：用政治、經濟或軍事等手段對他國施加壓力。</li>
+    <li><span class="term">砲艦外交</span>（gunboat diplomacy）：利用軍事力量的威脅迫使他國改變行為。</li>
+  </ul>
+
+  <h3>5.5 外交政策的意涵</h3>
+  <p>意指一國在處理對外關係上所使用的官方策略。可依其趨向分為：</p>
+  <ul>
+    <li><span class="term">不結盟</span>：不結盟運動、印度。</li>
+    <li><span class="term">中立</span>：瑞士、奧地利。</li>
+    <li><span class="term">孤立</span>：2015 年前的緬甸。</li>
+    <li><span class="term">聯盟</span>：北約、美日安保、美韓條約。</li>
+  </ul>
+  <p>依其對現況看法可分為：</p>
+  <ul>
+    <li><span class="term">維持現狀的外交（status quo diplomacy）／自保式外交</span>。</li>
+    <li><span class="term">修正主義的外交（revisionist diplomacy）</span>：對國際現況不滿，欲透過積極作為改變國際現況（具侵略性、對權力分配不滿、被欺壓）。</li>
+  </ul>
+
+  <h3>5.6 外交決策分析的模式</h3>
+  <p>外交政策是<span class="term">決策過程（decision-making）</span>的產物，是根據外在環境的反饋進行政策調整。<span class="term">艾利森（Graham T. Allison）</span>在分析古巴飛彈危機的著作中提出三種模式：</p>
+
+  <h4>① 理性決策模式（rational model）</h4>
+  <ul>
+    <li>國家為分析的基本單位。</li>
+    <li>假設：國家是單一且理性的行為者，有完全資訊、無時間限制、清楚的偏好。</li>
+    <li>考慮所有選項並極大化效益。</li>
+    <li>四要素：目標、選項、可能的後果、抉擇（極大化價值）。</li>
+  </ul>
+
+  <h4>② 組織過程模式（organizational process model）</h4>
+  <ul>
+    <li>分析的基本單位：政府行動是組織的產出（output）。</li>
+    <li>政府是由多個鬆散的組織聯合體；外交事務由不同的組織處理。</li>
+    <li>每個組織有其特殊的任務與使命、操作性目標與文化（例：軍方的階層服從可能導致階級低軍官的意見不受重視）。</li>
+    <li>政府行動的特徵：目標限縮在可接受的表現、標準作業程序（SOP）、各項規劃方案、避免不確定性。</li>
+  </ul>
+
+  <h4>③ 官僚政治模式（bureaucratic politics model）</h4>
+  <ul>
+    <li>又稱政府議價模式（governmental bargaining model）。</li>
+    <li>政府行動是政治的結果，經由妥協及衝突而形成。</li>
+    <li>參與決策的行為者：外交部長、國防部長、經濟部長、財政部長？</li>
+    <li>「<span class="hl-yellow">位置決定腦袋（Where you stand depends on where you sit）</span>」。</li>
+    <li>影響因素：議價優勢、使用議價優勢的技能與意願、其他行為者對前兩者的認知。</li>
+    <li>透過<span class="term">行動管道（action-channel）</span>來做決定。</li>
+  </ul>
+
+  <h3>5.7 認知途徑（Cognitive Approach）</h3>
+  <ul>
+    <li>領導人特質對決策的品質有重要影響。</li>
+    <li>決策者的<span class="term">認知圖（cognitive map）</span>會影響決策的制訂。</li>
+    <li>認知因素：感知、錯誤認知、選擇性認知、<span class="term">情感偏差（affective bias）</span>、<span class="term">認知偏差（cognitive bias）</span>。</li>
+    <li>例：努力合理化已經付出許多努力的目標；<span class="term">一廂情願的思考（Wishful thinking）</span>；透過<span class="term">歷史類比（historical analogies）</span>強化自身主張。</li>
+    <li>對理性思考的修正：<span class="term">有限理性（bounded rationality）</span>—沒有人實際思考過所有選項後再做決定，因此我們只能盡可能<span class="hl-yellow">選擇滿意而不是最適化</span>的選項。</li>
+  </ul>
+
+  <h3>5.8 集體思考與危機管理</h3>
+  <ul>
+    <li><span class="term">集體思考（Group Thinking）</span>：團體雖然達成決策但卻沒有正確地評估結果的傾向。團體的凝聚力導致抑制異議者與排除其他選項（從眾效應）。實例：1961 年甘迺迪政府的古巴豬玀灣事件、二戰時日本決定偷襲珍珠港的決策過程。</li>
+    <li><span class="term">危機管理（crisis management）</span>：危機是不預期的外交政策情境，具有不可協調的利益衝突、結果影響重大且必須在短時間內進行處理。可能結果：戰爭、衝突的其中一方屈服、經由協商後達成妥協。決策者有效地讓對方了解自身的<span class="hl-yellow">決心與能力</span>，可避免對方的誤判（例：1996 台海飛彈危機，柯林頓政府派出兩艘航母戰鬥群展現嚇阻決心）。</li>
+  </ul>
+
+  <h3>5.9 影響外交政策的國內因素</h3>
+  <ul>
+    <li><span class="term">官僚體系</span>：政治任命的<span class="term">外交政務官</span>（political appointee）+ 透過國家公職考試晉升的<span class="term">職業外交官</span>（career diplomats）。</li>
+    <li>政府部門間的緊張關係：國防部多為鷹派、外交部多為鴿派。</li>
+    <li><span class="term">利益團體</span>：在特定政治議題上分享共同的利益所組成的聯盟。<span class="term">遊說（lobbying）</span>。實例：美國的以色列人公共事務委員會（AIPAC）。</li>
+    <li><span class="term">軍工複體（Military Complex）</span>：艾森豪 1961 年告別演說中提出，警告美國人民要防範軍工複體對美國外交政策的巨大影響力。</li>
+    <li><span class="term">公眾意見</span>：兩種利用外交政策來爭取國內民眾支持的策略 — <span class="term">同仇敵愾效應（rally around the flag）</span>、<span class="term">圍魏救趙（轉移焦點的外交政策，divisionary policy）</span>。</li>
+    <li><span class="term">立法部門／國會</span>：審核預算、制定行政機關的規範、審核經貿法規、審核及批准對外條約、通過宣戰等。實例：台灣立法院通過進口美牛美豬；2014 年歐巴馬尋求國會同意出兵打擊伊斯蘭國。</li>
+    <li><span class="term">外交決策菁英</span>、<span class="term">智庫（Think Tank）</span>：研究型（卡內基和平基金會）、政策型（共和黨的傳統基金會）、遊說型（卡西迪公關顧問公司）。</li>
+  </ul>
+
+  <h3>5.10 國家利益的意涵與分類</h3>
+  <ul>
+    <li>國家利益是研究國際關係的核心概念之一，但其定義很難界定。</li>
+    <li>隨民族國家形成而出現；隨統治形式改變而變成資本主義國家、民主主義國家的利益。</li>
+    <li>簡言之，國家利益是指維護國家生存與發展的基本條件。</li>
+  </ul>
+
+  <h4>學者 Nuechterlein 的四種分類</h4>
+  <ul>
+    <li><span class="term">生存利益</span>（survival interest）：國家面臨敵人立即且明顯的軍事威脅。</li>
+    <li><span class="term">重要利益</span>（vital interest）：任何關係到國家重大安全、政治經濟與人民福祉的事件。</li>
+    <li><span class="term">主要利益</span>（major interest）：影響國家的經濟利益、政治穩定與人民福祉。</li>
+    <li><span class="term">周邊利益</span>（peripheral interest）：無關國家福祉者都算是。</li>
+  </ul>
+  <p>奈伊三類分類：A 威脅國家生存（如前蘇聯）；B 不威脅國家生存但對美國國家利益有直接損害（如先前伊拉克、北韓）；C 間接影響美國國家安全利益（如科索沃、索馬利亞）。</p>
+
+  <h4>實例 — 美國的國家利益（1996 年研究報告）</h4>
+  <table>
+    <tr><th>等級</th><th>意涵</th><th>實例</th></tr>
+    <tr><td>根本利益</td><td>國家生存與延續的基本條件</td><td>減少核武對美威脅、防止歐亞出現敵對霸權、防止邊界或海域出現敵對大國</td></tr>
+    <tr><td>極端重要利益</td><td>若美國面對威脅妥協，將對美國在世界維護自由、安全與幸福的目的受到嚴重影響</td><td>減少任何地區使用核武、防止核武擴散、推動爭端和平解決</td></tr>
+    <tr><td>重要利益</td><td>若美國妥協，將對美國維護其根本利益的能力受到影響</td><td>反對侵犯人權、在具戰略重要國家鼓勵自由與民主化</td></tr>
+    <tr><td>次要利益</td><td>若此利益受到危害，不會對美國的根本利益產生重要影響</td><td>平衡雙邊貿易赤字、擴展民主進程</td></tr>
+  </table>
+</section>
+
+
+<!-- ============================ 第六講 補充 ============================ -->
+<section class="chapter" id="c6a">
+  <div class="meta-strip">
+    <span class="tag">第 6 講（補充頁）</span>
+    <span class="tag gray">2 頁</span>
+    <span class="tag gray">戰爭</span>
+  </div>
+  <h2>戰爭的重要性與衝突定義（補充投影片）</h2>
+  <p class="subtitle">此檔僅 2 頁，內容為第 6 講的前 2 頁節錄，與下一段第 6 講完整版重疊。</p>
+
+  <h3>戰爭的重要性</h3>
+  <ul>
+    <li>戰爭自古有之：中國遠古時期黃帝與炎帝大戰於阪泉、黃帝與蚩尤大戰於涿鹿；希臘時期希臘與波斯戰爭、二次伯羅奔尼撒戰爭。</li>
+    <li>戰爭是人類社會解決團體間差異的<span class="term">終極暴力方式</span>：在環境資源有限、人類慾望無窮下，戰爭成為政治團體間尋求解決<span class="hl-yellow">無法並存之差異</span>的最後途徑；是決定人類政治制度發展與文明勝敗（非優劣）的最原始方式。</li>
+    <li>戰爭促成人類社會制度的革新與科技的發展：<span class="term">國家戰爭說</span> — 國家因戰爭的需求而形成；統治組織發展以便徵兵與課稅。</li>
+    <li>戰爭導致大規模的人類死傷，是國際社會關注的重要議題。核子武器的毀滅性使現代任何核子戰爭爆發都將導致人類的滅絕。</li>
+  </ul>
+
+  <h3>戰爭與衝突（War and Conflict）</h3>
+  <ul>
+    <li><span class="term">衝突（Conflict）</span>：至少兩勢力以上對於某議題有不相容的立場（Incompatible positions）。衝突涉及：行為者、議題、態度、行動。</li>
+    <li><span class="term">國際衝突（International conflict）</span>：發生於國家間或國家與非國家行為者的武裝衝突。UCDP 定義：「a contested incompatibility... results in at least 25 battle-related deaths」。</li>
+    <li><span class="term">戰爭（War）</span>：兩個或兩個以上政治團體間的大規模組織的暴力行為（軍事衝突）。最低標準的戰爭定義是至少造成 <span class="hl-yellow">1000 人以上的戰場人員死亡</span>，藉以與低度衝突的武裝衝突區別。</li>
+    <li><span class="term">國家間戰爭（interstate war）</span>：發生於國家間（韓戰、越戰）。</li>
+    <li><span class="term">國家內戰爭（intrastate war）／內戰（civil war）</span>：發生於國家內不同政治團體間（國共戰爭、美國南北戰爭）。</li>
+  </ul>
+</section>
+
+
+<!-- ============================ 第六講 完整 ============================ -->
+<section class="chapter" id="c6b">
+  <div class="meta-strip">
+    <span class="tag">第 6 講</span>
+    <span class="tag gray">20 頁</span>
+    <span class="tag gray">戰爭與衝突</span>
+  </div>
+  <h2>兵者，國之大事：戰爭的起因與國際衝突</h2>
+  <p class="subtitle">由戰爭的重要性出發，依層次分析戰爭原因；介紹戰爭分類、衝突類型（理念衝突／利益衝突）、新型戰爭與達成和平的途徑。</p>
+
+  <h3>6.1 戰爭的原因（不同思想傳統）</h3>
+  <p>由於戰爭對人類社會造成巨大慘亡，自古以來有許多學者對此提出思考：</p>
+  <ul>
+    <li><span class="term">義戰說</span>：
+      <ul>
+        <li>儒家：仁義之師。孔子「以不教民戰，是謂棄之」；孟子「仁者無敵」；荀子「彼兵者所以禁暴除害也，非爭奪也。故仁者之兵，所存者神，所過者化…」。</li>
+        <li>西方義戰論：古羅馬西賽羅（Cicero）、義大利哲學家阿奎納斯等，主張目的與行為皆符合道德規範的戰爭具備正當性。</li>
+      </ul>
+    </li>
+    <li><span class="term">非戰說</span>：墨子「非攻」。</li>
+    <li><span class="term">慎戰說</span>：孫子「主不可以怒而興師，將不可以慍而致戰」。</li>
+    <li><span class="term">現實政治說（realpolitik）</span>：羅馬作家 Seneca「有關戰爭，人們只問結果，不問原因」；中國人「成王敗寇」。</li>
+    <li>社會科學家從<span class="term">實證（empirical）</span>觀點致力尋求導致戰爭的原因。</li>
+  </ul>
+
+  <h3>6.2 三層次分析：個人、國家、體系</h3>
+  <p>引用<span class="term">華茲（Kenneth Waltz）</span>《The Man, the State, and War》的三個層次（三個意象）來說明戰爭發生的原因。</p>
+
+  <h4>① 個人層級（The individual level）</h4>
+  <ul>
+    <li>現實主義：戰爭手段是達成國家利益的途徑之一；反映國家領袖在理性思考下所做的決定（如二戰時日本將領認為對美作戰不可避免，早打比晚打有勝算）。</li>
+    <li><span class="term">第一意象</span>：共同的人性本質（human nature）、心理需求（psychological needs）、缺陷（deficiencies）。</li>
+    <li>戰爭是由於人性自私、侵略衝動的誤導、愚昧所致。</li>
+    <li>或聚焦於領導人的個人特點（人格、經驗、心理特質）：希特勒對追求雅利安人生存空間的偏執、德皇威廉二世身體殘缺造成的不安全感。</li>
+    <li>但建構主義者認為國際社會「無秩序是國家造成的」，戰爭是國家在互動中學習而得的解決方式；Mead 與 Mueller 認為<span class="hl-yellow">戰爭可以被 unlearned</span>。</li>
+  </ul>
+
+  <h4>② 國家／國內層次（The state/domestic level）</h4>
+  <ul>
+    <li>偏重於探討國家或社會的特質，認為國家的特性會影響其是否會使用武力的傾向（崇尚武力的民族特性如日耳曼民族；有著軍國主義傳統的國家如德國、日本）。</li>
+    <li>第二意象聚焦於國家（內部）。</li>
+    <li>政治層面：不同政治體制；民主和平論。</li>
+    <li>經濟層面：國家的經濟結構是否會對國家的戰爭傾向產生影響；資本主義國家是否較社會主義國家更具侵略性？</li>
+    <li>社會層面：人口過剩的國家是否較易對外發動戰爭？遊牧民族是否較農業民族較易發動戰爭？</li>
+    <li>文化因素：具備特定文化傳統的國家是否較易發動戰爭？</li>
+    <li>但事實上，個別國家的特性<span class="hl-yellow">多少有發動戰爭的傾向</span>。民主國家並不比獨裁國家較少發動戰爭；社會主義國家（如蘇聯）也並不比資本主義國家更不具侵略性。相同的國家仍在不同時空環境會對戰爭採取不同的態度（二戰後的德國與日本人民對戰爭採取否定厭惡的態度）。</li>
+  </ul>
+
+  <h4>③ 國家間（國際）層次（The interstate level）</h4>
+  <p>國家間因各種不同原因互相鬥爭；不同時期，導致國家間發生戰爭的理由也不相同。講義列出三個時期的戰爭比例對照：</p>
+  <table>
+    <tr><th>議題</th><th>1815–1914 (% of war)</th><th>1918–1941</th><th>1945–2000</th></tr>
+    <tr><td>State creation</td><td>55</td><td>13</td><td>43</td></tr>
+    <tr><td>Territory</td><td>42</td><td>47</td><td>30</td></tr>
+    <tr><td>Ideology</td><td>23</td><td>27</td><td>39</td></tr>
+    <tr><td>Human sympathy</td><td>23</td><td>23</td><td>18</td></tr>
+    <tr><td>Economics</td><td>19</td><td>23</td><td>21</td></tr>
+    <tr><td>Strategic territory</td><td>13</td><td>30</td><td>19</td></tr>
+    <tr><td>Predation/survival</td><td>7</td><td>37</td><td>22</td></tr>
+    <tr><td>Number of wars</td><td>31</td><td>30</td><td>67</td></tr>
+  </table>
+
+  <p>主要觀點：</p>
+  <ul>
+    <li>戰爭的發生取決於<span class="term">國家間互動</span>的情況。</li>
+    <li>戰爭必須至少有兩個以上的行為者，這些行為者的互動模式（interactive pattern）是取決他們是否會從敵意而逐漸上升，最終升高為戰爭。</li>
+    <li>互動模式 → 國家間刺激—回應（stimulus-response）的模式，衍伸出許多理論。</li>
+    <li><span class="term">軍備競賽（arms races）</span> → 敵意螺旋升高。</li>
+    <li><span class="term">權力轉移理論（power transition theory）</span> → 新興強國試圖打破現有的國際均勢或取代既有但沒落中的霸權國家地位，導致戰爭的爆發。</li>
+    <li><span class="term">民主和平論（deterrence theory）</span> → 善意互動升高。</li>
+  </ul>
+
+  <h4>④ 全球層次（The global level）</h4>
+  <ul>
+    <li>關注於國際體系的結構，所謂的<span class="term">第三意象</span>，聚焦於國際體系的特徵。</li>
+    <li>新現實主義：國際體系中<span class="term">權力分布</span>是取決戰爭是否爆發的關鍵；若國際體系出現權力<span class="term">失衡（imbalance）</span>，即可能爆發戰爭（19 世紀末德國、日本的國力迅速上升，導致其向外擴張）。</li>
+    <li><span class="term">體系極化（System polarity）</span>：單極（uni-polar）、兩極（bipolar）、多極（multi-polar）。</li>
+    <li><span class="term">戰爭週期理論（Cyclical theories）</span>：主張國際體系的主要戰爭是周期性發生的，50 年或 100 年發生一次；有學者認為與世界經濟的起伏循環相關。但僅能說明每隔一段時間戰爭即會發生，無法建立有力的因果相關性。</li>
+  </ul>
+
+  <h4>總結</h4>
+  <p>現有研究從各層次來分析戰爭爆發的原因，但<span class="hl-yellow">並未有一個放諸四海皆準的通則可以解釋戰爭爆發的原因</span>。國際社會間發生國際衝突的事件實屬多有，但並非每件國際衝突皆會升到為戰爭。由於人類社會的高度複雜性，從各種層面與角度來分析戰爭爆發的原因仍有必要。</p>
+
+  <h3>6.3 戰爭的分類（依激烈程度）</h3>
+  <ul>
+    <li><span class="term">霸權戰爭（Hegemonic war）</span>：為了控制整個世界秩序—統治整個世界體系，造成大規模的人民傷亡及廣泛地毀壞。亦稱世界大戰（world war）、全球大戰（global war）、普遍戰爭（general war）、體系戰爭（systemic war）。例：一戰、二戰。</li>
+    <li><span class="term">全面戰爭（Total war）</span>：開始於拿破崙戰爭；一國企圖征服及占領另外一國，藉由占領該國首都來強迫該國的政府投降。將整個國家的經濟與社會各層面全部投入於作戰的準備中。例：二戰。</li>
+    <li><span class="term">有限戰爭（Limited War）</span>：戰爭的目的並不在於征服或使敵人投降。例：1991 美國出兵伊拉克目的在於收復科威特而不在於推翻伊拉克胡笙政權；多邊領土戰爭（1979 中越邊界戰爭、1982 英阿福克蘭島戰爭、2008 俄羅斯攻擊喬治亞）。</li>
+    <li><span class="term">內戰（Civil war）</span>：發生於一國內不同派系團體（factions）間的武力衝突；多種原因造成內戰：推翻既有政權以創建新政府、從既有國家領土中分割一塊建立新國家（分離主義內戰 secessionist civil war）。例：美國南北戰爭（1861–1865）、中國南北軍閥混戰（1920s–1930s）、日本戊辰戰爭、日本西南戰爭、中國國共內戰（1945–1949）、越戰（1965–1975）等。</li>
+    <li><span class="term">游擊戰（Guerrilla war）</span>：沒有戰線的戰爭，非傳統的戰爭的一種；交戰雙方不見得都是國家行為者或正規軍事部隊。許多成員是自願的非正規軍隊與發起暴動的平民組成的士兵；採取非直接的武力對抗，而使用間接的騷擾及攻擊來降低敵人的作戰意志及作戰能力。例：美軍與越共（Viet Cong）在 1960s–1970s 在越南戰場上、美軍在阿富汗戰場上所面對的反抗勢力、伊斯蘭國的士兵、敘利亞反抗軍等。</li>
+  </ul>
+
+  <h3>6.4 國際衝突型態 — 理念衝突</h3>
+
+  <h4>族裔衝突（Ethnic conflict）</h4>
+  <ul>
+    <li>在不同族裔間的武裝衝突；族裔團體（Ethnic groups）意指一群人民分享相同的祖先、語言、文化或宗教聯繫與共同的認同。</li>
+    <li>族裔衝突經常起因於非實質的因素（intangible factors），如「你是誰」的身分認同問題。</li>
+    <li>例：伊拉克的庫德族（Kurds）與伊拉克（阿拉伯）人的衝突、猶太人與阿拉伯人的衝突、以前台灣的閩客衝突。</li>
+  </ul>
+
+  <h4>種族衝突的原因</h4>
+  <ul>
+    <li><span class="term">團體內（in-group）與團體外（out-group）</span>：「我們」與「他們」的立場對立。</li>
+    <li><span class="term">種族中心主義（Ethnocentrism）</span>（in-group bias）：一個團體的人傾向用正面的觀點看待該團體內的人，而用負面的觀點看待該團體之外的人。</li>
+    <li><span class="term">去人類化（Dehumanization）</span>：將該團體外的人剝奪人權（不視為人看待）。例：種族歧視的言論、歧視外籍移工、妖魔化不同政治意見者。</li>
+    <li><span class="term">種族清洗（Ethnic cleansing）</span>：一個族裔團體有系統地滅絕（屠殺）敵對的族裔團體。例：1995 年 Croatia 大規模屠殺其境內的 Serbs。</li>
+  </ul>
+
+  <h4>大屠殺（Genocide）</h4>
+  <p>政府有系統地大規模屠殺特定的種族或宗教團體之全部或部分—目的在摧毀敵對團體。例：納粹德國屠殺六百萬猶太人與其他特定團體（the Holocaust）；1994 年盧旺達 Hutu 族屠殺 800,000 的圖西（Tutsis）族；2011 年蘇丹達佛（Darfur）也發生類似的種族屠殺。</p>
+
+  <h4>宗教衝突（Religious conflict）</h4>
+  <ul>
+    <li>由信奉不同宗教的分歧所導致。宗教被視為絕對真理，因此宗教分歧是本質性的問題。</li>
+    <li>近年來基本教義派的興起，使得宗教衝突更為盛行及尖銳。</li>
+    <li>例：印度的印度教與伊斯蘭教的衝突；中東猶太教與伊斯蘭教的衝突；基督教與伊斯蘭教的衝突；伊斯蘭教中遜尼派（Sunni Muslim）與什葉派（Shiite Muslim）的衝突。</li>
+    <li>杭廷頓的<span class="term">文明衝突論（clash of civilizations）</span>可以被視為是廣義的宗教衝突的說法。</li>
+  </ul>
+
+  <h4>意識形態衝突（Ideological conflict）</h4>
+  <p>意識形態（ideology）：一套封閉的體系思維，涵蓋人類生活方式的各層面（政治、經濟、社會），來提供各領域的解釋與指導。例：革命通常基於強烈意識形態的引導 — 1979 年伊朗之伊斯蘭基本教義派革命、中國的毛澤東共產主義革命、1917 年俄羅斯列寧革命、1776 年美國以民主為基礎的獨立戰爭。冷戰：美國領導的民主與資本主義之西方陣營對抗以蘇聯領導的共產主義及由中央統制計畫經濟的共產陣營。</p>
+
+  <h3>6.5 國際衝突型態 — 利益衝突</h3>
+  <ul>
+    <li><span class="term">領土衝突（Territorial disputes）</span>：不同勢力對於領土（包含領海）控制的衝突；國家領土被視為國家領土完整神聖不可侵犯的一部分。例：1960s 中印邊界戰爭、2020 中印邊境的軍事（肢體）衝突。</li>
+    <li><span class="term">邊境衝突（Border conflict）</span>：邊界衝突可以和平方式解決或導致暴力衝突；阿根廷與智利的邊界衝突即透過司法仲裁來和平解決。</li>
+    <li><span class="term">懸而未決的爭端（Lingering disputes）</span>：未解決而持續存在的邊界衝突。例：以色列與埃及與敘利亞的邊界衝突；中國、台灣、越南、汶萊、馬來西亞、菲律賓在南海的領土衝突；中日台在東海的釣魚台領土衝突。</li>
+    <li><span class="term">政權爭奪／政府的控制（Control of governments）</span>：關於哪個政府應該統治整個國家的衝突；一國可以支持另一國的反抗團體來推翻既有政權。例：1968 年捷克發生布拉格之春民主運動，蘇聯坦克開入直接鎮壓並扶植其親蘇領導人；2003 年美國侵略伊拉克推翻海珊政權；2013–2015 年烏克蘭東部省分受到俄羅斯支持的分離戰爭。</li>
+    <li><span class="term">經濟衝突（Economic conflict）</span>：通常不易引發暴力衝突，但在以下情況下也可能引發武力衝突：國家間爭奪有限資源（如石油，例：第一次波灣戰爭美國出兵打擊伊拉克）；國家經濟成長需求，導致領導人被迫向外尋求領土及市場擴張（一戰後日本為提振國內經濟景氣而加速對東亞的侵略）。</li>
+  </ul>
+
+  <h3>6.6 新型戰爭發展</h3>
+  <p>指不同於傳統上兩個敵對國家武裝衝突的戰爭，具有下列特徵：</p>
+  <ul>
+    <li>偏向<span class="term">國內戰爭</span>而非國家間戰爭。</li>
+    <li><span class="term">身分認同</span>是引發戰爭的重要議題。</li>
+    <li>戰爭是戰力不平等的雙方進行的<span class="term">不對稱戰爭</span>。</li>
+    <li><span class="term">軍民之間的界線變得模糊</span>。</li>
+    <li>比傳統戰爭更為殘暴。</li>
+    <li><span class="term">科技戰爭</span>成為未來大國角力焦點。</li>
+  </ul>
+  <p>後冷戰時期，新型戰爭數量增加，至 1990 年代中期開始，約 <span class="hl-yellow">95% 的衝突是在國家之內</span>，而非國家之間。例外的僅有兩伊戰爭及 2008 年俄羅斯與喬治亞戰爭。軍民分界模糊；除許多平民加入的游擊戰外，<span class="term">傭兵</span>也出現在許多近代戰爭中（美國私人軍隊受雇於黑水公司 Blackwater 與 Halliburton）。</p>
+
+  <h3>6.7 達成和平／國際安全的途徑</h3>
+
+  <h4>自由主義途徑 — 集體安全（Collective security）</h4>
+  <p>"one for all and all for one." 主張任何的侵略都將面臨其他成員聯合一致的行動，所有國家都會一起加入來抵抗侵略者。</p>
+  <p>假設：軍事行動的束縛可避免戰爭的發生；侵略者必須被停止；侵略者很容易被識別；侵略者總是錯的；侵略者知道國際社會會團結一致抑制其侵略行為。</p>
+
+  <h4>武器控制（Arms control）／裁軍（disarmament）</h4>
+  <p>較少的武器意味著較多的安全；減少武器的數量，安全困境的成本將可有效降低。例：美國與蘇聯 1972 年的限制反彈道飛彈系統條約（ABM treaty）；1968 年的非擴散核子武器條約（NPT）。</p>
+
+  <h4>現實主義途徑 — 權力平衡（balance of power）</h4>
+  <ul>
+    <li>為處理國際安全，國家做出理性且成本效益計算評估後的特定政策，決定該國在權力平衡中扮演的角色。</li>
+    <li>國家可使用同盟來提升其權力，以抗衡其敵對國家。</li>
+    <li>對現實主義者言，權力平衡是處理國際不安全最有效的方法。</li>
+    <li>當權力均衡遭到破壞，如有必要，國家可以發動戰爭來恢復其原有的平衡狀態。</li>
+  </ul>
+
+  <h4>嚇阻（Deterrence）</h4>
+  <p>戰爭可透過使用<span class="term">武力的威脅</span>予以嚇阻。假設：決策制定者是理性的；戰爭所帶來毀滅的威脅是巨大的（如核子戰爭）；可獲得戰爭之外的其他選項。要使嚇阻能有效運作，國家必須建立強大的武器庫以確保能夠施以<span class="term">可確信的威脅（credible threat）</span>。</p>
+
+  <h4>阻礙有效嗎？</h4>
+  <p>嚇阻戰略在冷戰時期似乎奏效，因為東西陣營的政治領袖皆理解，任何的<span class="term">誤判（miscalculation）</span>都可能引發雙方的全面戰爭，而導致全面毀滅，即所謂的<span class="term">保證相互毀滅（mutual assured destruction, MAD）</span>。但嚇阻理論的問題：所有的決策制定者都是理性的嗎？隨著非國家行為者（如蓋達組織）的興起，當前的國際安全環境已較過去有顯著不同。</p>
+</section>
+
+
+<!-- ============================ 第七講 ============================ -->
+<section class="chapter" id="c7">
+  <div class="meta-strip">
+    <span class="tag">第 7 講</span>
+    <span class="tag gray">20 頁</span>
+    <span class="tag gray">軍事與安全</span>
+  </div>
+  <h2>國際社會的暴力面向：軍事武力與恐怖主義</h2>
+  <p class="subtitle">由軍事武力的定義出發，介紹傳統武力、大規模毀滅性武器、武器擴散與管制、國家與軍隊（軍事經濟、文武關係、軍事政變）、恐怖主義。</p>
+
+  <h3>7.1 軍事武力的意義</h3>
+  <ul>
+    <li>國家武力的定義：由國家所擁有的<span class="hl-yellow">唯一且合法的暴力組織</span>，運用武力方式來執行國家政策；高度專業化及建制化的武力團體。</li>
+    <li>軍隊的目的與功能：對外捍衛國家主權與領土完整、對內保衛國家（合法）政府權威及鎮壓內亂與騷動；作為國家施展權力的最有效方式之一；作為國家間處理彼此糾紛的最後解決之道（the last resort）；對內或對外執行人道救援（humanitarian assistance）或災難救助（disaster relief）任務。</li>
+  </ul>
+
+  <h3>7.2 傳統武力</h3>
+  <ul>
+    <li><span class="term">軍事專業化</span>（military specialization）的發展大多仰賴戰場上的實際需要及新科技發明的運用。</li>
+    <li><span class="term">常備軍</span>（Standing army）在中古世紀的歐洲出現，意指和平時期的專業化軍隊。</li>
+    <li>騎兵自一戰後重要性逐漸降低；傘兵在二戰開始在戰場中出現。</li>
+  </ul>
+
+  <h4>分類</h4>
+  <ul>
+    <li><span class="term">陸軍（Army）</span>：歷史最悠久及最傳統的軍種。</li>
+    <li><span class="term">海軍（Navy）</span>：在 16 世紀後變得日趨重要。</li>
+    <li><span class="term">空軍（Air forces）</span>：開始於一戰，二戰時開始成為專業軍種之一。</li>
+    <li><span class="term">海軍陸戰隊（Marine）</span>：自二戰後開始發展。</li>
+  </ul>
+
+  <h4>新發展</h4>
+  <ul>
+    <li><span class="term">網路作戰（cyber warfare）</span>：2006 年美國成立網路作戰司令部（cyber command）。台灣於 2017 年成立國防部參謀本部資通電軍指揮部，是針對中國網軍威脅設立的反制網軍單位。</li>
+    <li><span class="term">太空軍（Space Force）</span>：2019 年 12 月美國總統川普宣布成立太空軍，隸屬美國空軍。</li>
+  </ul>
+
+  <h4>陸軍：陸上爭霸 — 新挑戰</h4>
+  <ul>
+    <li><span class="term">反叛亂（Counterinsurgency）</span>：政府致力發動反叛亂運動來阻止民眾支持叛亂分子；美軍在伊拉克及阿富汗所面對的情況。</li>
+    <li><span class="term">地雷（Land mines）</span>：目前國際間禁止使用地雷的趨勢越趨高漲。中國與美國皆未簽署反地雷條約，又稱為禁止地雷條約（the Landmine Ban Treaty）；於 1997 年在渥太華制訂，也稱<span class="term">渥太華條約（the Ottawa Treaty）</span>，目前有 133 個國家簽署。</li>
+  </ul>
+
+  <h4>海軍：海上爭霸</h4>
+  <ul>
+    <li>防衛國家海岸線、領海及專屬經濟海域（EEZ），藉由派遣海軍船艦來接近敵對目標，作為一國軍事武力的投射，如<span class="term">砲艦外交（gunboat diplomacy）</span>（1995–96 台海危機美國派兩艘航母鄰近台灣海峽嚇阻中國對台侵略）。</li>
+    <li>從事人道救援、反海盜（counter-piracy）、反走私、聯合軍事海上演習。</li>
+    <li>各強國透過建造及持有航空母艦作為一國強大海軍與強盛國力的象徵（美國、英國、法國、俄羅斯、中國、印度、義大利、西班牙、巴西、泰國）。</li>
+    <li>當前中國積極擴充其海軍戰力，而對美國與鄰近亞洲國家造成沉重的軍事壓力。</li>
+  </ul>
+
+  <h4>空軍：競奪制空權</h4>
+  <ul>
+    <li>防衛一國領空避免遭敵人進攻；採行戰略轟炸與空襲、攔截敵機、進行軍隊的空中運輸與補給；從事人道救援。</li>
+    <li>高度科技專業化的軍種；在當代戰場上扮演越趨重要的角色（兩次波灣戰爭中扮演<span class="term">精確打擊（precision airstrike）</span>的角色）。</li>
+    <li>局限：雖然空中武力可精確催毀目標，但卻無法迫使敵人投降屈服。</li>
+    <li>F-35 售價達 8 千 5 百萬美元（2014）。</li>
+  </ul>
+
+  <h3>7.3 傳統武器與大規模毀滅性武器（WMD）</h3>
+  <ul>
+    <li><span class="term">傳統武器</span>：絕大部分的武器裝備（坦克、火砲、軍艦、飛機）。</li>
+    <li><span class="term">大規模毀滅性武器</span>（weapons of mass destruction, WMD）：足以引發大規模毀滅性及造成無區別殺傷力的武器。藉由威脅使用大規模毀滅性武力來嚇阻（deter）敵人攻擊。</li>
+    <li>三種型態：
+      <ul>
+        <li><span class="term">核子武器</span>（最昂貴、所需科技技術最高）。</li>
+        <li><span class="term">化學武器</span>（最簡易及便宜，有「窮人的核子彈」之稱；一戰時即已使用如芥子毒氣）。</li>
+        <li><span class="term">生物武器</span>（如炭疽熱 Anthrax）。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>核子武器</h4>
+  <ul>
+    <li>當今最具毀滅性的武器。兩種型式：
+      <ul>
+        <li><span class="term">核分裂（Fission）</span>：原子彈，成本較低、相對容易製造（北韓、伊朗）。</li>
+        <li><span class="term">核融合（Fusion）</span>：熱核彈、氫彈，較為昂貴且技術需求較高（美國、俄羅斯、中國、北韓）。</li>
+      </ul>
+    </li>
+    <li>彈道飛彈與運載系統：戰略核子武器（具長程投射能力，可抵達敵人國土）；戰術核子武器（短程距離，作為戰場的攻擊用）。</li>
+  </ul>
+
+  <h4>彈道飛彈與巡弋飛彈</h4>
+  <ul>
+    <li>洲際彈道飛彈（ICBMs）：投射距離超過 5,000 英哩。</li>
+    <li>短程彈道飛彈（SRBMs）：投射距離在 1,000 英哩以下。</li>
+    <li>效果：倘若不實際使用核子彈，其所造成的<span class="term">心理威懾</span>效果超過實際上使用之致命的毀滅性效果。</li>
+    <li>巡弋飛彈：在摧毀目標前可巡弋超過數千英哩的飛彈（美國 1993 對伊拉克、1995 對波士尼亞、1999 對塞爾維亞、2003 對伊拉克大量使用）。</li>
+  </ul>
+
+  <h4>化學武器與生物武器</h4>
+  <ul>
+    <li>1925 年日內瓦公約禁止化學武器使用。</li>
+    <li>1972 年生物武器公約禁止發展、製造及持有生物武器。</li>
+    <li>1992 年化學武器公約禁止製造及持有化學武器。</li>
+  </ul>
+
+  <h3>7.4 武器擴散的型態</h3>
+  <ul>
+    <li><span class="term">武器擴散（proliferation of weapons）</span>：武器在數量及毀滅能力大幅快速增加的現象。</li>
+    <li><span class="term">垂直擴散（vertical proliferation）</span>：一個國家在此類武器的發展與數量積累。</li>
+    <li><span class="term">水平擴散（horizontal proliferation）</span>：此類武器散布或武器科技擴散跨越國境的現象。</li>
+  </ul>
+
+  <table>
+    <tr><th></th><th>垂直擴散（武器能力數量增加）</th><th>水平擴散（使用國家數增加）</th></tr>
+    <tr><td>傳統武器</td><td>Type I</td><td>Type II</td></tr>
+    <tr><td>大規模毀滅性武器</td><td>Type III</td><td>Type IV</td></tr>
+  </table>
+
+  <ul>
+    <li><span class="term">類型 I</span>：傳統武器能力與數量增加。風險：不受限制的發展領域、國防預算增加排擠其他社福支出、囤積武力導致國家趨於發動戰爭。</li>
+    <li><span class="term">類型 II</span>：使用傳統武器國家的數量增加。風險：國家間軍備競賽，全球武器支出金額大幅增加；小型輕兵器擴散導致更多內戰的爆發與平民的死傷。</li>
+    <li><span class="term">類型 III</span>：一國在大規模毀滅性武器數量與能力的增加。核武國家不斷提升此類武力的毀滅性能與數量積累；造成毀滅性更強的氫彈等武器的誕生；核武大國在核彈數量的競爭，造成恐怖平衡及保證相互毀滅（MAD）的效果。</li>
+    <li><span class="term">類型 IV</span>：使用大規模毀滅性武器國家數量的增加。被視為是影響最為重大的武器擴散。擁有核武國家：美、俄、法、英、中、印度、北韓、巴基斯坦、以色列。</li>
+  </ul>
+
+  <h4>美國的軍力（2017 年）</h4>
+  <ul>
+    <li>軍事預算約 5827 億美元，支撐 128 萬美軍。</li>
+    <li>10 個陸軍師、12 個海軍航空母艦戰鬥群、3 個海軍陸戰隊師、5 個陸軍特種部隊、12 個空軍戰鬥大隊。</li>
+    <li>超過 20 萬美軍部署在海外的美國軍事基地。</li>
+  </ul>
+
+  <h4>全球武器銷售</h4>
+  <ul>
+    <li>2016 年全球武器銷售較前年上升 33%。</li>
+    <li>美國、俄羅斯、中國是全球前三大軍火供應國。</li>
+    <li>美國軍火主要顧客：發展中世界的盟國，如中東地區（沙烏地阿拉伯、埃及、以色列、土耳其、阿曼、阿聯酋）與亞洲（台灣、南韓、印度、日本）。</li>
+    <li>合法與非法的輕軍火販售導致在發展中國家內戰頻仍與平民大量死傷。如何禁止小型武器販售為全球遏止武器擴散的重要問題。</li>
+  </ul>
+
+  <h3>7.5 為何國家要擁有大規模毀滅性武器？</h3>
+  <ul>
+    <li><span class="term">安全（security）</span>：一些國家相信若沒有此類武器將對該國造成安全威脅（蘇聯、中東的以色列、印度及巴基斯坦的核武競爭、北韓）。</li>
+    <li><span class="term">威望（prestige）</span>：有些國家為了提振國家威望與獲得影響力而期望擁有核武（北韓 1990 年代開啟的核子發展、前利比亞領袖格達費的核武發展）。</li>
+  </ul>
+
+  <h3>7.6 全球核武趨勢報告</h3>
+  <ul>
+    <li>SIPRI（2017/7/3）：全球核彈總數較 2016 年減少 3%。</li>
+    <li>美、俄、英、法、中、印度、巴基斯坦、以色列及北韓共約有 4150 顆已佈署運作的核子武器。</li>
+    <li>若以核彈計算共約 14,935 顆（2016 年為 15,395）；核彈數目排名為俄、美、法、中、英、巴基斯坦、印度、以色列及北韓。</li>
+    <li>北韓的核彈從 2016 估計的 10 顆增加到 2017 的 10–20 顆。</li>
+    <li>2021 年 1 月 SIPRI 估計：USA 5,550、Russia 6,255、UK 225、France 290、China 350、India 156、Pakistan 165、Israel 90、North Korea [40–50]，總計 13,080。</li>
+  </ul>
+  <p>核武發展趨勢：所有核武國家都在進行核武現代化；美國未來 30 年將投入一兆美元；中國啟動改進核武器儲備品質的長期計畫；美俄持有核武數量約佔全球 93%；2011 年生效的「新戰略武器裁減條約」（New START）。</p>
+
+  <h3>7.7 如何解決全球武器擴散</h3>
+  <ul>
+    <li><span class="term">禁止擴散條約（non-proliferation treaties）</span>。</li>
+    <li><span class="term">核子非擴散條約（NPT）</span>：1968 年簽訂，規定核武國家不應直接或間接轉移核武、爆炸性設施、或控制這些武器的設施到其他國家。未規範到目前擁核的印度、巴基斯坦、北韓，以及尚未申明擁有核武的以色列。</li>
+    <li><span class="term">全面禁止核武條約</span>：2017 年 7 月聯合國通過史上首次的全面禁止核武條約（Treaty on the Prohibition of Nuclear Weapons），有 122 國贊成、1 票反對（荷蘭）、1 票棄權。<span class="hl-yellow">但全球九個擁核國家皆以缺席方式杯葛</span>。已於 2021 年 1 月 22 日生效，是第一個將核武器定性為非人道且違法的國際條約。</li>
+    <li><span class="term">新戰略武器裁減條約（New START）</span>：美俄於 2010 年布拉格簽署，2011 年生效。規定兩國將在國會批准後七年內，將核武數量上限從 2200 枚削減至 1550 枚，同時建立監督查核機制。部署的核彈頭數量不超過 1550 枚；用於發射核彈頭的發射工具數量不超過 800 架；已部署的洲際彈道飛彈不超過 700 枚等。</li>
+    <li>從供應面控制武器販售：NPT 未禁止國家出口和平的核子能反應爐及相關技術；1970 年代核子供應國建立「<span class="term">trigger list</span>」名列可能在嚴格規範下可以販售給其他國家的項目。但成效並不顯著，無法讓伊拉克、巴基斯坦、北韓獲得其發展飛彈系統所需的技術。</li>
+  </ul>
+
+  <h4>美國退出 INF</h4>
+  <p>2019/8/2 美國正式退出冷戰時期與前蘇聯簽署的中程核飛彈條約（INF），擔心引爆全球新武器競賽。川普退出條約的原因，除指責俄國違反條約外，也想擺脫條約的牽制，發展飛彈應對軍事崛起的中國。</p>
+
+  <h3>7.8 朝向零核武的世界</h3>
+  <p>核子武器是人類最大的威脅，抑或人類和平與安全必須的捍衛者？2005 年諾貝爾和平獎得主國際原子能總署（IAEA）主席<span class="term">巴拉迪</span>呼籲：全球應建立一個<span class="term">新的規範架構（normative frame）</span>來考慮將核子武器視為是「<span class="term">禁忌（taboo）</span>」，而將持有這些武器視為是在全球政治中如蓄奴或大屠殺此類過時且不可接受的作法。提出「<span class="term">全球核子歸零行動計畫</span>」（Global Zero Action Plan）。</p>
+
+  <h3>7.9 國家與軍隊</h3>
+
+  <h4>軍事經濟學（Military economics）</h4>
+  <ul>
+    <li>戰爭對國家經濟有益或有害？
+      <ul>
+        <li>正面影響：增加就業及工業產出的需求（軍火工業成長）、刺激消費。</li>
+        <li>負面影響：排擠非軍事生產、扭曲資源配置、增加軍事消費及政府負債及稅收、引發通貨膨脹、降低長期經濟成長。</li>
+      </ul>
+    </li>
+    <li>軍事支出與經濟產出（GDP）之比例：中東及非洲國家比例較高；北韓軍費比例約佔 GDP 的 20%；哥斯大黎加無任何軍事支出（事實上該國無任何軍隊）。</li>
+    <li>軍事政府較文人政府（civilian governments）有著更高的軍事支出。</li>
+  </ul>
+
+  <h4>文武關係（civil-military relations）</h4>
+  <ul>
+    <li>當代民主國家的一項重要特色：<span class="term">文人領軍的原則（the principle of civilian supremacy）</span>。</li>
+    <li>文人領袖在軍事御體系中居最高的位置，並可充分控制軍隊。</li>
+    <li>對於何時、何地運用軍力必須有最後決定權。</li>
+    <li>專業職業軍官應服從命令並調度指揮軍對從事作戰任務。</li>
+    <li>當文官與軍人對如何與何時使用軍事力量有歧異時，衝突即易爆發。</li>
+    <li>在某些國家，軍方在國內政治上扮演著特殊的角色，即所謂雙重任務「double duties」：對外抵禦他國侵犯、對內維持政治穩定（例：土耳其、埃及、印尼（1998 年前）、泰國、菲律賓等）。</li>
+  </ul>
+
+  <h4>軍事政變（coup d'état）</h4>
+  <p>法文，「對國家的攻擊」（blow against the state）。透過國內軍事武力來掌握國家的政治權力；利用軍隊來改變國家政治秩序及權力，是為該國憲法下的違憲與違法之舉。例：1965 年印尼的政變、1989 年菲律賓的流產軍事政變、2006 年泰國逐出塔克辛的軍事政變、2015 年泰國政變、2021 年緬甸政變。</p>
+
+  <h4>軍事政府（military government）</h4>
+  <p>軍事政府可能是軍事政變的結果。許多發展中國家存在許多軍事政府的現象。對許多發展中國家而言，軍隊組織是最現代化及最具效率與紀律的政府機關，也因此被經常賦予維持國內政治穩定的任務（當國內政治在文人統御下陷入混亂之際）。例：緬甸（在 2011 年前）、1980 年的泰國、1970 年代的阿根廷等。</p>
+
+  <h3>7.10 恐怖主義</h3>
+  <ul>
+    <li>定義：對於一般民眾所施加的一種蓄意且無區別性的（deliberately and indiscriminately）政治暴力（political violence）。</li>
+    <li>恐怖主義的目的：透過散播恐怖以達成其政治目標；換言之，<span class="hl-yellow">暴力只是手段不是目的</span>。</li>
+    <li>恐怖主義多是以經精心計算的暴力行動作為其影響力的憑藉（<em>Terrorism is usually a calculated use of violence as leverage</em>）。</li>
+    <li>恐怖主義的效果主要是<span class="term">心理衝擊（psychological）</span>：透過隨機隨意地殺害無辜民眾來獲取公眾及媒體的注意。</li>
+    <li>是弱者的工具，可說是<span class="term">不對稱作戰（asymmetrical warfare）</span>的一種形式。</li>
+    <li>主要行為者（Primary actor）：非國家行為者（Non-state actors），但也有可能是國家恐怖主義（由國家所支持的恐怖主義行為）。</li>
+    <li>進行方式（Course of action）：利用無制服的非國家武裝之民眾，無區別性地跨越國界地攻擊一般平民，以傷害國家行為者的威信。</li>
+  </ul>
+
+  <h4>恐怖主義的動機</h4>
+  <ul>
+    <li>宗教：如蓋達組織（Al Qaeda）。</li>
+    <li>政治目的：如英國的愛爾蘭共和軍（IRA）、俄羅斯的車臣分離主義者（Chechen radicals, secessionism）、以色列眼中的巴勒斯坦哈瑪斯（Hamas）、斯里蘭卡的泰米爾之虎（the Tamils）、祕魯的光明之路（Shining Path）。</li>
+  </ul>
+
+  <h4>國家支持的恐怖主義（State-sponsored terrorism）</h4>
+  <p>由國家支持來使用恐怖主義團體以達成其政治目標。如美國在 2011 年指控包括伊朗、敘利亞、蘇丹及古巴，支持國際恐怖主義。</p>
+
+  <h4>反恐（Counter-terrorism）</h4>
+  <ul>
+    <li>打擊恐怖主義的政策與措施；光譜兩端的途徑：
+      <ul>
+        <li><span class="term">非暴力途徑（Non-violent approach）</span>：透過倡導經濟發展來減少恐怖主義的產生（promoting economic development）。</li>
+        <li><span class="term">暴力途徑（Violent approach）</span>：國家藉由組織化的軍事武力來針對恐怖組織發動大小規模不同的軍事打擊行動。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  本檔依 ref/ 內 8 份 PDF（Chiou_NYCU_IR_SP_2026_1st ～ 7st）逐章中性整理。<br>
+  內容遵循講義原文敘述，凡帶評價的判斷皆已以講義原文為據。<br>
+  <span style="opacity:.6">Generated for reading &amp; learning ・ 國立陽明交通大學 2026 春季</span>
+</footer>
+
+</body>
+</html>
